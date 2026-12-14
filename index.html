@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جوادالائمه | پخش لواشک نامیک و نامور</title>
+<style>
+body{font-family:Tahoma,sans-serif;background:#faf6ee;color:#2a1f1a;margin:0;padding-bottom:90px}
+header{background:#5c1a1b;color:#e8d9a0;text-align:center;padding:30px 15px;border-bottom:4px solid #c9a227}
+header h1{color:#c9a227;margin:0 0 8px}
+section{max-width:900px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:14px;margin-bottom:12px}
+.price{color:#4a5d23;font-weight:bold;font-size:1.1rem;margin:6px 0}
+button{background:#5c1a1b;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer}
+#cartBar{position:fixed;bottom:0;left:0;right:0;background:#3e1011;color:#e8d9a0;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-top:3px solid #c9a227}
+#checkoutBtn{background:#c9a227;color:#3e1011;font-weight:bold;padding:10px 18px;border-radius:10px}
+#checkoutBtn:disabled{opacity:.5}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:15px}
+.overlay.show{display:flex}
+.modal{background:#faf6ee;border-radius:16px;max-width:440px;width:100%;padding:22px;border:2px solid #c9a227;max-height:85vh;overflow:auto}
+.modal h3{text-align:center;color:#5c1a1b;margin-top:0}
+.modal label{display:block;font-weight:bold;font-size:.85rem;color:#5c1a1b;margin-bottom:4px}
+.modal input,.modal textarea{width:100%;padding:9px;border-radius:8px;border:1px solid #d8c9a8;margin-bottom:12px;font-family:inherit;box-sizing:border-box}
+.summary{background:#fff;padding:10px;border-radius:10px;border:1px dashed #c9a227;margin-bottom:12px;font-size:.85rem}
+.summary .row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #eee}
+.summary .row:last-child{border:none;font-weight:bold;color:#4a5d23}
+.btns{display:flex;gap:8px}
+.btns button{flex:1;padding:10px;border-radius:8px;border:none;font-weight:bold}
+.btn-copy{background:#c9a227;color:#3e1011}
+.btn-send{background:#4a5d23;color:#fff}
+.btn-close{width:100%;margin-top:8px;padding:10px;border-radius:8px;border:none;background:#d8c9a8;font-weight:bold}
+footer{background:#3e1011;color:#e8d9a0;text-align:center;padding:25px;margin-top:25px;font-size:.8rem;border-top:4px solid #c9a227}
+</style>
+</head>
+<body>
+<header>
+  <h1>جوادالائمه</h1>
+  <p>پخش تخصصی لواشک نامیک و نامور | خشکبار، برنج، چای و عسل</p>
+</header>
+<section>
+  <h2>محصولات ما</h2>
+  <div id="products"></div>
+</section>
+<footer><strong>جوادالائمه</strong> | پخش لواشک نامیک و نامور، خشکبار، برنج، چای و عسل</footer>
+<div id="cartBar">
+  <div id="cartInfo">سبد خالی است</div>
+  <button id="checkoutBtn" disabled>ثبت سفارش</button>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3>ثبت نهایی سفارش</h3>
+    <div class="summary" id="summary"></div>
+    <label>نام و نام خانوادگی</label><input id="cName">
+    <label>شماره تماس</label><input id="cPhone">
+    <label>آدرس</label><textarea id="cAddr"></textarea>
+    <div class="btns">
+      <button class="btn-copy" id="copyBtn">کپی سفارش</button>
+      <button class="btn-send" id="waBtn">واتساپ</button>
+    </div>
+    <button class="btn-close" id="closeBtn">بستن</button>
+  </div>
+</div>
+<script>
+const PRODUCTS=[
+  {name:'لواشک نامیک (آلوچه)',price:120000,icon:'🍒',desc:'طبیعی و ترش و ملایم'},
+  {name:'لواشک نامیک (زردآلو)',price:135000,icon:'🍑',desc:'شیرین و طبیعی'},
+  {name:'لواشک نامور (آلبالو)',price:140000,icon:'🍓',desc:'ملس و خوش‌طعم'},
+  {name:'لواشک نامور (مخلوط)',price:150000,icon:'🍬',desc:'ترکیبی از طعم‌ها'},
+  {name:'خشکبار درجه یک',price:450000,icon:'🥜',desc:'تازه و باکیفیت'},
+  {name:'برنج ایرانی ممتاز',price:180000,icon:'🍚',desc:'خوش‌عطر و مرغوب'},
+  {name:'چای سیاه اصل',price:220000,icon:'🍵',desc:'خوش‌رنگ و معطر'},
+  {name:'عسل طبیعی کوهی',price:350000,icon:'🍯',desc:'خالص و بدون افزودنی'}
+];
+const cart=[];
+const pEl=document.getElementById('products');
+PRODUCTS.forEach(p=>{
+  const d=document.createElement('div');
+  d.className='card';
+  d.innerHTML=`<div style="text-align:center;font-size:2rem">${p.icon}</div><h3 style="text-align:center;color:#5c1a1b">${p.name}</h3><div style="text-align:center;font-size:.85rem;color:#666">${p.desc}</div><div class="price" style="text-align:center">${p.price.toLocaleString('fa-IR')} تومان</div><div style="display:flex;gap:6px"><select style="flex:1;padding:7px;border-radius:8px"><option value="1">۱</option><option value="2">۲</option><option value="3">۳</option><option value="5">۵</option></select><button style="flex:1.2">افزودن</button></div>`;
+  d.querySelector('button').onclick=()=>{
+    const qty=+d.querySelector('select').value;
+    const ex=cart.find(i=>i.name===p.name);
+    if(ex)ex.qty+=qty;else cart.push({name:p.name,price:p.price,qty});
+    update();
+  };
+  pEl.appendChild(d);
+});
+function fmt(n){return n.toLocaleString('fa-IR')+' تومان';}
+function update(){
+  const info=document.getElementById('cartInfo'),btn=document.getElementById('checkoutBtn');
+  if(!cart.length){info.textContent='سبد خالی است';btn.disabled=true;return;}
+  const tq=cart.reduce((s,i)=>s+i.qty,0),tp=cart.reduce((s,i)=>s+i.qty*i.price,0);
+  info.innerHTML=`<b>${tq}</b> قلم | جمع: <b>${fmt(tp)}</b>`;btn.disabled=false;
+}
+document.getElementById('checkoutBtn').onclick=()=>{
+  let html='',total=0;
+  cart.forEach(i=>{const sub=i.qty*i.price;total+=sub;html+=`<div class="row"><span>${i.name} × ${i.qty}</span><span>${fmt(sub)}</span></div>`;});
+  html+=`<div class="row"><span>جمع کل</span><span>${fmt(total)}</span></div>`;
+  document.getElementById('summary').innerHTML=html;
+  document.getElementById('overlay').classList.add('show');
+};
+document.getElementById('closeBtn').onclick=()=>document.getElementById('overlay').classList.remove('show');
+function orderText(){
+  const n=document.getElementById('cName').value.trim(),ph=document.getElementById('cPhone').value.trim(),a=document.getElementById('cAddr').value.trim();
+  let t='سفارش جدید - جوادالائمه\n\n',tot=0;
+  cart.forEach(i=>{const s=i.qty*i.price;tot+=s;t+=`- ${i.name} × ${i.qty} = ${fmt(s)}\n`;});
+  t+=`\nجمع کل: ${fmt(tot)}\n`;
+  if(n)t+=`نام: ${n}\n`;if(ph)t+=`تماس: ${ph}\n`;if(a)t+=`آدرس: ${a}`;
+  return t;
+}
+document.getElementById('copyBtn').onclick=async()=>{
+  const t=orderText();
+  try{await navigator.clipboard.writeText(t);alert('متن سفارش کپی شد!');}
+  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('کپی شد!');}
+};
+const WA='989120000000';
+document.getElementById('waBtn').onclick=()=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(orderText())}`,'_blank');
+</script>
+</body>
+        </html>
