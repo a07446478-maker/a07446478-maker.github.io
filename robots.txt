@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://a07446478-maker.github.io/sitemap.xml
