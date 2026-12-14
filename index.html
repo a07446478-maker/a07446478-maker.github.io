@@ -3,118 +3,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جوادالائمه | پخش لواشک نامیک و نامور</title>
+<title>جوادالائمه | فروشگاه لواشک نامیک و نامور</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:Tahoma,sans-serif;background:#faf6ee;color:#2a1f1a;margin:0;padding-bottom:90px}
-header{background:#5c1a1b;color:#e8d9a0;text-align:center;padding:30px 15px;border-bottom:4px solid #c9a227}
-header h1{color:#c9a227;margin:0 0 8px}
-section{max-width:900px;margin:0 auto;padding:20px}
-.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:14px;margin-bottom:12px}
-.price{color:#4a5d23;font-weight:bold;font-size:1.1rem;margin:6px 0}
-button{background:#5c1a1b;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer}
-#cartBar{position:fixed;bottom:0;left:0;right:0;background:#3e1011;color:#e8d9a0;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-top:3px solid #c9a227}
-#checkoutBtn{background:#c9a227;color:#3e1011;font-weight:bold;padding:10px 18px;border-radius:10px}
-#checkoutBtn:disabled{opacity:.5}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:15px}
-.overlay.show{display:flex}
-.modal{background:#faf6ee;border-radius:16px;max-width:440px;width:100%;padding:22px;border:2px solid #c9a227;max-height:85vh;overflow:auto}
-.modal h3{text-align:center;color:#5c1a1b;margin-top:0}
-.modal label{display:block;font-weight:bold;font-size:.85rem;color:#5c1a1b;margin-bottom:4px}
-.modal input,.modal textarea{width:100%;padding:9px;border-radius:8px;border:1px solid #d8c9a8;margin-bottom:12px;font-family:inherit;box-sizing:border-box}
-.summary{background:#fff;padding:10px;border-radius:10px;border:1px dashed #c9a227;margin-bottom:12px;font-size:.85rem}
-.summary .row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #eee}
-.summary .row:last-child{border:none;font-weight:bold;color:#4a5d23}
-.btns{display:flex;gap:8px}
-.btns button{flex:1;padding:10px;border-radius:8px;border:none;font-weight:bold}
-.btn-copy{background:#c9a227;color:#3e1011}
-.btn-send{background:#4a5d23;color:#fff}
-.btn-close{width:100%;margin-top:8px;padding:10px;border-radius:8px;border:none;background:#d8c9a8;font-weight:bold}
-footer{background:#3e1011;color:#e8d9a0;text-align:center;padding:25px;margin-top:25px;font-size:.8rem;border-top:4px solid #c9a227}
+:root{
+  --maroon:#5c1a1b;--maroon-dark:#3e1011;--gold:#c9a227;--gold-light:#e8d9a0;
+  --cream:#faf6ee;--cream-dark:#efe6d5;--olive:#4a5d23;--steel:#3f6a5b;
+  --text-dark:#2a1f1a;--white:#fff;--shadow:0 6px 20px rgba(92,26,27,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Vazirmatn',sans-serif;background:var(--cream);color:var(--text-dark);
+  line-height:1.8;padding-bottom:100px;
+  background-image:linear-gradient(90deg,rgba(63,106,91,.04) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+/* هدر و لوگو */
+.top-strip{background:var(--maroon-dark);color:var(--gold-light);font-size:.78rem;padding:8px 16px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;border-bottom:2px solid var(--gold);}
+.top-strip span{display:flex;align-items:center;gap:6px;}
+header{
+  background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color:var(--gold-light);
+  text-align:center;padding:26px 18px 22px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden;
+}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(201,162,39,.18),transparent 55%);pointer-events:none;}
+.logo-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:6px;}
+.logo-svg{width:88px;height:88px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));}
+header h1{font-size:2rem;font-weight:900;color:var(--gold);letter-spacing:2px;margin:0;position:relative;}
+header p{font-size:.92rem;color:var(--gold-light);font-weight:300;position:relative;}
+.badge{display:inline-block;margin-top:10px;background:var(--gold);color:var(--maroon-dark);padding:5px 16px;border-radius:30px;font-weight:700;font-size:.82rem;position:relative;}
+/* ناوبری */
+nav{background:var(--cream-dark);padding:10px;text-align:center;position:sticky;top:0;z-index:50;border-bottom:2px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;}
+nav a{color:var(--maroon);text-decoration:none;font-weight:700;margin:0 6px;font-size:.86rem;padding:6px 10px;border-radius:8px;transition:.2s;cursor:pointer;}
+nav a:hover,nav a.active{background:var(--maroon);color:var(--gold-light);}
+/* بخش‌ها */
+.page{display:none;animation:fadeIn .35s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+section{max-width:1100px;margin:0 auto;padding:30px 18px;}
+.section-title{text-align:center;font-size:1.5rem;font-weight:900;color:var(--maroon);margin-bottom:6px;}
+.section-sub{text-align:center;color:#6b5a4e;margin-bottom:22px;font-size:.88rem;}
+.divider{width:80px;height:3px;background:linear-gradient(90deg,var(--gold),var(--steel));margin:8px auto 22px;border-radius:3px;}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0;}
+.feature{background:var(--white);border-radius:14px;padding:16px;text-align:center;border:1px solid #ecdfc7;font-size:.82rem;color:#5a4a3e;box-shadow:var(--shadow);}
+.feature b{display:block;color:var(--maroon);font-size:.92rem;margin-bottom:4px;}
+/* محصولات */
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;}
+.card{background:var(--white);border-radius:16px;padding:16px;box-shadow:var(--shadow);border:1px solid #ecdfc7;display:flex;flex-direction:column;position:relative;transition:transform .2s;}
+.card:hover{transform:translateY(-4px);}
+.card.featured{border:2px solid var(--gold);background:linear-gradient(180deg,#fffdf7,#faf3e0);}
+.featured-tag{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--maroon-dark);font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:20px;}
+.card-icon{font-size:2.4rem;margin-bottom:6px;text-align:center;}
+.card h3{font-size:1.05rem;color:var(--maroon);text-align:center;margin-bottom:4px;}
+.card p.desc{font-size:.78rem;color:#6b5a4e;text-align:center;margin-bottom:8px;flex:1;}
+.price{text-align:center;font-size:1.05rem;font-weight:900;color:var(--olive);margin-bottom:10px;}
+.price span{font-size:.7rem;font-weight:400;color:#6b5a4e;}
+/* کنترل تعداد */
+.qty-control{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;}
+.qty-btn{
+  width:36px;height:36px;border-radius:50%;border:none;font-size:1.3rem;font-weight:900;
+  cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);
+  box-shadow:0 3px 8px rgba(92,26,27,.3);transition:.15s;
+}
+.qty-btn:active{transform:scale(.9);}
+.qty-btn.plus{background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);}
+.qty-display{min-width:100px;text-align:center;font-weight:700;font-size:.88rem;color:var(--maroon);background:var(--cream-dark);padding:6px 10px;border-radius:10px;border:1px solid #d8c9a8;}
+button.add{width:100%;background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);border:none;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.88rem;transition:.2s;}
+button.add:hover{background:var(--maroon-dark);}
+/* سبد سفارش */
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:var(--maroon-dark);color:var(--gold-light);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -4px 20px rgba(0,0,0,.2);z-index:100;border-top:3px solid var(--gold);}
+.cart-info{font-size:.82rem;line-height:1.5;}
+.cart-info strong{color:var(--gold);}
+button.checkout{background:var(--gold);color:var(--maroon-dark);border:none;padding:11px 18px;border-radius:12px;font-weight:900;font-family:inherit;font-size:.9rem;cursor:pointer;}
+button.checkout:disabled{opacity:.5;cursor:not-allowed;}
+/* مودال */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:16px;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--cream);border-radius:20px;max-width:480px;width:100%;padding:22px 18px;border:2px solid var(--gold);max-height:88vh;overflow-y:auto;}
+.modal h3{color:var(--maroon);text-align:center;margin-bottom:14px;font-size:1.2rem;}
+.modal label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;color:var(--maroon);}
+.modal input,.modal textarea,.modal select{width:100%;padding:9px;border-radius:10px;border:1px solid #d8c9a8;margin-bottom:10px;font-family:inherit;font-size:.88rem;background:var(--white);}
+.radio-group{display:flex;gap:8px;margin-bottom:10px;}
+.radio-group label{flex:1;background:var(--white);border:2px solid #d8c9a8;border-radius:10px;padding:8px;text-align:center;cursor:pointer;font-size:.8rem;transition:.2s;}
+.radio-group input{display:none;}
+.radio-group input:checked+span{color:var(--maroon);}
+.radio-group label:has(input:checked){border-color:var(--gold);background:#fffdf7;}
+.order-summary{background:var(--white);border-radius:12px;padding:12px;margin-bottom:12px;font-size:.82rem;border:1px dashed var(--gold);}
+.order-summary .row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #eee;}
+.order-summary .row:last-child{border-bottom:none;font-weight:900;color:var(--olive);}
+.modal-buttons{display:flex;gap:10px;}
+.modal-buttons button{flex:1;padding:11px;border-radius:10px;border:none;font-family:inherit;font-weight:700;cursor:pointer;font-size:.85rem;}
+.btn-send{background:var(--steel);color:#fff;}
+.btn-copy{background:var(--gold);color:var(--maroon-dark);}
+.btn-close{background:#d8c9a8;color:var(--maroon-dark);margin-top:8px;width:100%;padding:10px;border-radius:10px;border:none;font-family:inherit;font-weight:700;cursor:pointer;}
+/* فوتر */
+footer{background:var(--maroon-dark);color:var(--gold-light);text-align:center;padding:24px 18px;margin-top:28px;font-size:.8rem;border-top:4px solid var(--gold);}
+footer strong{color:var(--gold);}
+footer .contact-line{font-family:'Vazirmatn',sans-serif;font-weight:700;font-size:.95rem;color:var(--gold);letter-spacing:1px;margin-top:8px;}
+@media(max-width:480px){
+  header h1{font-size:1.6rem;}
+  .section-title{font-size:1.3rem;}
+  nav a{margin:0 3px;font-size:.78rem;padding:5px 7px;}
+  .qty-display{min-width:85px;font-size:.82rem;}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>جوادالائمه</h1>
-  <p>پخش تخصصی لواشک نامیک و نامور | خشکبار، برنج، چای و عسل</p>
-</header>
-<section>
-  <h2>محصولات ما</h2>
-  <div id="products"></div>
-</section>
-<footer><strong>جوادالائمه</strong> | پخش لواشک نامیک و نامور، خشکبار، برنج، چای و عسل</footer>
-<div id="cartBar">
-  <div id="cartInfo">سبد خالی است</div>
-  <button id="checkoutBtn" disabled>ثبت سفارش</button>
+
+<!-- نوار بالای سایت -->
+<div class="top-strip">
+  <span>📍 یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه</span>
+  <span>📞 ۰۹۳۶۲۴۶۵۶۵۵</span>
 </div>
-<div class="overlay" id="overlay">
+
+<!-- هدر با لوگو -->
+<header>
+  <div class="logo-wrap">
+    <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" fill="#3e1011" stroke="#c9a227" stroke-width="3"/>
+      <circle cx="50" cy="50" r="38" fill="none" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <path d="M50 18 C35 28, 30 42, 36 55 C41 65, 49 68, 50 76 C51 68, 59 65, 64 55 C70 42, 65 28, 50 18 Z" fill="#c9a227" opacity="0.9"/>
+      <path d="M50 24 C42 32, 39 42, 43 51 C46 57, 49 60, 50 66 C51 60, 54 57, 57 51 C61 42, 58 32, 50 24 Z" fill="#5c1a1b"/>
+      <circle cx="50" cy="40" r="4" fill="#e8d9a0"/>
+      <path d="M28 62 Q50 72 72 62" fill="none" stroke="#3f6a5b" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <h1>جوادالائمه</h1>
+    <p>پخش تخصصی لواشک نامیک و نامور | خشکبار، برنج، چای و عسل</p>
+    <div class="badge">کیفیت ممتاز • ارسال سریع</div>
+  </div>
+</header>
+
+<!-- ناوبری صفحات -->
+<nav>
+  <a class="active" data-page="home">صفحه اصلی</a>
+  <a data-page="namik">لواشک نامیک</a>
+  <a data-page="namvar">لواشک نامور</a>
+  <a data-page="rice">برنج</a>
+  <a data-page="tea">چای</a>
+  <a data-page="honey">عسل</a>
+  <a data-page="nuts">خشکبار</a>
+  <a data-page="contact">تماس</a>
+</nav>
+
+<!-- صفحه اصلی -->
+<div class="page active" id="page-home">
+  <section>
+    <h2 class="section-title">به جوادالائمه خوش آمدید</h2>
+    <div class="divider"></div>
+    <p class="section-sub">عرضه‌کننده لواشک‌های اصیل و طبیعی «نامیک» و «نامور» با بهترین کیفیت، همراه با خشکبار، برنج، چای و عسل خالص.</p>
+    <div class="features">
+      <div class="feature"><b>کیفیت تضمینی</b>لواشک طبیعی و محصولات درجه یک</div>
+      <div class="feature"><b>ارسال سریع</b>بسته‌بندی مطمئن و ارسال به سراسر کشور</div>
+      <div class="feature"><b>قیمت منصفانه</b>مستقیم از منبع، بدون واسطه</div>
+      <div class="feature"><b>خرید حضوری و آنلاین</b>تحویل از مغازه یا ارسال به آدرس شما</div>
+    </div>
+  </section>
+</div>
+
+<!-- صفحات محصولات -->
+<div class="page" id="page-namik"><section><h2 class="section-title">لواشک نامیک</h2><div class="divider"></div><div class="products" data-cat="namik"></div></section></div>
+<div class="page" id="page-namvar"><section><h2 class="section-title">لواشک نامور</h2><div class="divider"></div><div class="products" data-cat="namvar"></div></section></div>
+<div class="page" id="page-rice"><section><h2 class="section-title">برنج</h2><div class="divider"></div><div class="products" data-cat="rice"></div></section></div>
+<div class="page" id="page-tea"><section><h2 class="section-title">چای</h2><div class="divider"></div><div class="products" data-cat="tea"></div></section></div>
+<div class="page" id="page-honey"><section><h2 class="section-title">عسل</h2><div class="divider"></div><div class="products" data-cat="honey"></div></section></div>
+<div class="page" id="page-nuts"><section><h2 class="section-title">خشکبار</h2><div class="divider"></div><div class="products" data-cat="nuts"></div></section></div>
+
+<!-- صفحه تماس -->
+<div class="page" id="page-contact">
+  <section>
+    <h2 class="section-title">تماس با ما</h2>
+    <div class="divider"></div>
+    <p class="section-sub">برای سفارش یا هر سوالی با ما در ارتباط باشید.</p>
+    <div class="features">
+      <div class="feature"><b>آدرس مغازه</b>یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه</div>
+      <div class="feature"><b>شماره تماس</b>۰۹۳۶۲۴۶۵۶۵۵</div>
+      <div class="feature"><b>ایتا</b>پیام‌رسان ایتا برای ثبت سفارش</div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p><strong>جوادالائمه</strong> | پخش لواشک نامیک و نامور، خشکبار، برنج، چای و عسل</p>
+  <p class="contact-line">📍 یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه | 📞 ۰۹۳۶۲۴۶۵۶۵۵</p>
+  <p style="margin-top:8px;opacity:.8;">تمامی حقوق محفوظ است ©</p>
+</footer>
+
+<!-- نوار سبد -->
+<div class="cart-bar">
+  <div class="cart-info" id="cartInfo">سبد سفارش خالی است</div>
+  <button class="checkout" id="checkoutBtn" disabled>ثبت سفارش</button>
+</div>
+
+<!-- مودال سفارش -->
+<div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <h3>ثبت نهایی سفارش</h3>
-    <div class="summary" id="summary"></div>
-    <label>نام و نام خانوادگی</label><input id="cName">
-    <label>شماره تماس</label><input id="cPhone">
-    <label>آدرس</label><textarea id="cAddr"></textarea>
-    <div class="btns">
-      <button class="btn-copy" id="copyBtn">کپی سفارش</button>
-      <button class="btn-send" id="waBtn">واتساپ</button>
+    <div class="order-summary" id="orderSummary"></div>
+    <label>نام و نام خانوادگی *</label><input type="text" id="customerName" placeholder="مثلاً: علی رضایی" required>
+    <label>شماره تماس *</label><input type="tel" id="customerPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+    <label>نوع تحویل *</label>
+    <div class="radio-group">
+      <label><input type="radio" name="delivery" value="pickup" checked><span>تحویل حضوری از مغازه (رایگان)</span></label>
+      <label><input type="radio" name="delivery" value="send"><span>ارسال به آدرس (۵۰,۰۰۰ تومان)</span></label>
     </div>
-    <button class="btn-close" id="closeBtn">بستن</button>
+    <div id="addressField" style="display:none;">
+      <label>آدرس کامل *</label><textarea id="customerAddress" rows="2" placeholder="شهر، خیابان، پلاک، کد پستی"></textarea>
+    </div>
+    <label>روش پرداخت</label>
+    <input type="text" value="کارت به کارت (شماره کارت پس از تأیید سفارش اعلام می‌شود)" readonly style="background:#f5efe0;font-size:.82rem;">
+    <div class="modal-buttons">
+      <button class="btn-copy" id="copyOrderBtn">کپی فاکتور و سفارش</button>
+      <button class="btn-send" id="sendEitaBtn">ارسال در ایتا</button>
+    </div>
+    <button class="btn-close" id="closeModalBtn">بستن</button>
   </div>
 </div>
+
 <script>
 const PRODUCTS=[
-  {name:'لواشک نامیک (آلوچه)',price:120000,icon:'🍒',desc:'طبیعی و ترش و ملایم'},
-  {name:'لواشک نامیک (زردآلو)',price:135000,icon:'🍑',desc:'شیرین و طبیعی'},
-  {name:'لواشک نامور (آلبالو)',price:140000,icon:'🍓',desc:'ملس و خوش‌طعم'},
-  {name:'لواشک نامور (مخلوط)',price:150000,icon:'🍬',desc:'ترکیبی از طعم‌ها'},
-  {name:'خشکبار درجه یک',price:450000,icon:'🥜',desc:'تازه و باکیفیت'},
-  {name:'برنج ایرانی ممتاز',price:180000,icon:'🍚',desc:'خوش‌عطر و مرغوب'},
-  {name:'چای سیاه اصل',price:220000,icon:'🍵',desc:'خوش‌رنگ و معطر'},
-  {name:'عسل طبیعی کوهی',price:350000,icon:'🍯',desc:'خالص و بدون افزودنی'}
+  // لواشک نامیک
+  {cat:'namik',name:'لواشک نامیک (آلوچه)',price:120000,type:'pack',icon:'🍒',featured:true,desc:'طبیعی و ترش و ملایم'},
+  {cat:'namik',name:'لواشک نامیک (زردآلو)',price:135000,type:'pack',icon:'🍑',desc:'شیرین و طبیعی'},
+  // لواشک نامور
+  {cat:'namvar',name:'لواشک نامور (آلبالو)',price:140000,type:'pack',icon:'🍓',featured:true,desc:'ملس و خوش‌طعم'},
+  {cat:'namvar',name:'لواشک نامور (مخلوط)',price:150000,type:'pack',icon:'🍬',desc:'ترکیبی از طعم‌ها'},
+  // برنج
+  {cat:'rice',name:'برنج ایرانی ممتاز',price:180000,type:'kg30',icon:'🍚',desc:'خوش‌عطر و مرغوب'},
+  // چای
+  {cat:'tea',name:'چای سیاه اصل',price:220000,type:'kgHalf',icon:'🍵',desc:'خوش‌رنگ و معطر'},
+  // عسل
+  {cat:'honey',name:'عسل طبیعی کوهی',price:350000,type:'kgHalf',icon:'🍯',desc:'خالص و بدون افزودنی'},
+  // خشکبار
+  {cat:'nuts',name:'خشکبار درجه یک',price:450000,type:'kgHalf',icon:'🥜',desc:'تازه و باکیفیت'}
 ];
+
 const cart=[];
-const pEl=document.getElementById('products');
+const DELIVERY_FEE=50000;
+
+// رندر کارت‌ها
 PRODUCTS.forEach(p=>{
-  const d=document.createElement('div');
-  d.className='card';
-  d.innerHTML=`<div style="text-align:center;font-size:2rem">${p.icon}</div><h3 style="text-align:center;color:#5c1a1b">${p.name}</h3><div style="text-align:center;font-size:.85rem;color:#666">${p.desc}</div><div class="price" style="text-align:center">${p.price.toLocaleString('fa-IR')} تومان</div><div style="display:flex;gap:6px"><select style="flex:1;padding:7px;border-radius:8px"><option value="1">۱</option><option value="2">۲</option><option value="3">۳</option><option value="5">۵</option></select><button style="flex:1.2">افزودن</button></div>`;
-  d.querySelector('button').onclick=()=>{
-    const qty=+d.querySelector('select').value;
+  const container=document.querySelector(`.products[data-cat="${p.cat}"]`);
+  if(!container)return;
+  const card=document.createElement('div');
+  card.className='card'+(p.featured?' featured':'');
+  card.dataset.name=p.name;
+  card.innerHTML=`
+    ${p.featured?'<span class="featured-tag">پرفروش</span>':''}
+    <div class="card-icon">${p.icon}</div>
+    <h3>${p.name}</h3>
+    <p class="desc">${p.desc}</p>
+    <div class="price">${p.price.toLocaleString('fa-IR')} <span>تومان / ${getUnitLabel(p.type,1)}</span></div>
+    <div class="qty-control">
+      <button class="qty-btn plus" data-action="plus">+</button>
+      <div class="qty-display" data-qty="1">${getUnitLabel(p.type,1)}</div>
+      <button class="qty-btn minus" data-action="minus">–</button>
+    </div>
+    <button class="add">افزودن به سبد</button>
+  `;
+  const qtyDisplay=card.querySelector('.qty-display');
+  let qty=1;
+  card.querySelector('.qty-btn.plus').onclick=()=>{ qty=clampQty(p.type,qty+getStep(p.type)); qtyDisplay.textContent=getUnitLabel(p.type,qty); };
+  card.querySelector('.qty-btn.minus').onclick=()=>{ qty=clampQty(p.type,qty-getStep(p.type)); qtyDisplay.textContent=getUnitLabel(p.type,qty); };
+  card.querySelector('button.add').onclick=()=>{
     const ex=cart.find(i=>i.name===p.name);
-    if(ex)ex.qty+=qty;else cart.push({name:p.name,price:p.price,qty});
-    update();
+    if(ex)ex.qty+=qty; else cart.push({name:p.name,price:p.price,qty,type:p.type});
+    updateCartUI();
+    const b=card.querySelector('button.add');b.textContent='✓ اضافه شد';setTimeout(()=>b.textContent='افزودن به سبد',1000);
   };
-  pEl.appendChild(d);
+  container.appendChild(card);
 });
-function fmt(n){return n.toLocaleString('fa-IR')+' تومان';}
-function update(){
+
+function getStep(type){ return type==='pack'?1: (type==='kg30'?1:0.5); }
+function clampQty(type,q){
+  if(type==='pack') return Math.max(1,Math.min(20,q));
+  if(type==='kg30') return Math.max(1,Math.min(30,q));
+  return Math.max(0.5,Math.min(5,q));
+}
+function getUnitLabel(type,qty){
+  if(type==='pack'){
+    if(qty<=5) return `${qty.toLocaleString('fa-IR')} بسته`;
+    const cartons=Math.floor(qty/6);
+    const rem=qty%6;
+    return `${cartons.toLocaleString('fa-IR')} کارتون${rem?' + '+rem+' بسته':''}`;
+  }
+  if(type==='kg30') return `${qty.toLocaleString('fa-IR')} کیلوگرم`;
+  return `${qty.toLocaleString('fa-IR')} کیلوگرم`;
+}
+function formatPrice(n){return n.toLocaleString('fa-IR')+' تومان';}
+
+// ناوبری
+document.querySelectorAll('nav a').forEach(a=>{
+  a.onclick=()=>{
+    document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+a.dataset.page).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+
+// سبد
+function updateCartUI(){
   const info=document.getElementById('cartInfo'),btn=document.getElementById('checkoutBtn');
-  if(!cart.length){info.textContent='سبد خالی است';btn.disabled=true;return;}
+  if(!cart.length){info.textContent='سبد سفارش خالی است';btn.disabled=true;return;}
   const tq=cart.reduce((s,i)=>s+i.qty,0),tp=cart.reduce((s,i)=>s+i.qty*i.price,0);
-  info.innerHTML=`<b>${tq}</b> قلم | جمع: <b>${fmt(tp)}</b>`;btn.disabled=false;
+  info.innerHTML=`<strong>${tq.toLocaleString('fa-IR')} قلم</strong> در سبد | جمع: <strong>${formatPrice(tp)}</strong>`;
+  btn.disabled=false;
 }
+
+// مودال و فاکتور
 document.getElementById('checkoutBtn').onclick=()=>{
+  const delivery=document.querySelector('input[name="delivery"]:checked').value;
   let html='',total=0;
-  cart.forEach(i=>{const sub=i.qty*i.price;total+=sub;html+=`<div class="row"><span>${i.name} × ${i.qty}</span><span>${fmt(sub)}</span></div>`;});
-  html+=`<div class="row"><span>جمع کل</span><span>${fmt(total)}</span></div>`;
-  document.getElementById('summary').innerHTML=html;
-  document.getElementById('overlay').classList.add('show');
+  cart.forEach(i=>{const sub=i.qty*i.price;total+=sub;html+=`<div class="row"><span>${i.name} × ${getUnitLabel(i.type,i.qty)}</span><span>${formatPrice(sub)}</span></div>`;});
+  if(delivery==='send'){total+=DELIVERY_FEE;html+=`<div class="row"><span>هزینه ارسال</span><span>${formatPrice(DELIVERY_FEE)}</span></div>`;}
+  html+=`<div class="row"><span>جمع کل</span><span>${formatPrice(total)}</span></div>`;
+  document.getElementById('orderSummary').innerHTML=html;
+  document.getElementById('modalOverlay').classList.add('show');
 };
-document.getElementById('closeBtn').onclick=()=>document.getElementById('overlay').classList.remove('show');
-function orderText(){
-  const n=document.getElementById('cName').value.trim(),ph=document.getElementById('cPhone').value.trim(),a=document.getElementById('cAddr').value.trim();
-  let t='سفارش جدید - جوادالائمه\n\n',tot=0;
-  cart.forEach(i=>{const s=i.qty*i.price;tot+=s;t+=`- ${i.name} × ${i.qty} = ${fmt(s)}\n`;});
-  t+=`\nجمع کل: ${fmt(tot)}\n`;
-  if(n)t+=`نام: ${n}\n`;if(ph)t+=`تماس: ${ph}\n`;if(a)t+=`آدرس: ${a}`;
-  return t;
+document.getElementById('closeModalBtn').onclick=()=>document.getElementById('modalOverlay').classList.remove('show');
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('modalOverlay'))document.getElementById('modalOverlay').classList.remove('show');});
+
+// تغییر نوع تحویل
+document.querySelectorAll('input[name="delivery"]').forEach(r=>{
+  r.onchange=()=>{
+    document.getElementById('addressField').style.display=r.value==='send'?'block':'none';
+  };
+});
+
+// تاریخ و ساعت شمسی
+function getPersianDateTime(){
+  const now=new Date();
+  const date=now.toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'});
+  const time=now.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+  return {date,time};
 }
-document.getElementById('copyBtn').onclick=async()=>{
-  const t=orderText();
-  try{await navigator.clipboard.writeText(t);alert('متن سفارش کپی شد!');}
-  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('کپی شد!');}
+
+// ساخت متن فاکتور
+function buildOrderText(){
+  const name=document.getElementById('customerName').value.trim();
+  const phone=document.getElementById('customerPhone').value.trim();
+  const address=document.getElementById('customerAddress').value.trim();
+  const delivery=document.querySelector('input[name="delivery"]:checked').value;
+  const {date,time}=getPersianDateTime();
+  let text=`🧾 فاکتور فروشگاه جوادالائمه\n`;
+  text+=`📅 تاریخ: ${date} | ⏰ ساعت: ${time}\n`;
+  text+=`👤 نام: ${name||'---'}\n`;
+  text+=`📞 تماس: ${phone||'---'}\n`;
+  text+=`🚚 نوع تحویل: ${delivery==='pickup'?'حضوری از مغازه':'ارسال به آدرس'}\n`;
+  if(delivery==='send'&&address) text+=`📍 آدرس: ${address}\n`;
+  text+=`\n🛒 اقلام سفارش:\n`;
+  let total=0;
+  cart.forEach(i=>{const sub=i.qty*i.price;total+=sub;text+=`• ${i.name} × ${getUnitLabel(i.type,i.qty)} = ${formatPrice(sub)}\n`;});
+  if(delivery==='send'){total+=DELIVERY_FEE;text+=`• هزینه ارسال = ${formatPrice(DELIVERY_FEE)}\n`;}
+  text+=`\n💰 جمع کل: ${formatPrice(total)}\n`;
+  text+=`💳 روش پرداخت: کارت به کارت\n`;
+  text+=`📌 آدرس مغازه: یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه\n`;
+  text+=`📞 تماس: ۰۹۳۶۲۴۶۵۶۵۵`;
+  return text;
+}
+
+// کپی
+document.getElementById('copyOrderBtn').onclick=async()=>{
+  const text=buildOrderText();
+  try{await navigator.clipboard.writeText(text);alert('فاکتور کپی شد!');}
+  catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('فاکتور کپی شد!');}
 };
-const WA='989120000000';
-document.getElementById('waBtn').onclick=()=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(orderText())}`,'_blank');
+
+// ایتا (لینک به پیام‌رسان ایتا)
+const EITA_ID='@javadalayemeh';
+document.getElementById('sendEitaBtn').onclick=()=>{
+  const text=buildOrderText();
+  const url=`https://eitaa.com/${EITA_ID}?text=${encodeURIComponent(text)}`;
+  window.open(url,'_blank');
+};
 </script>
 </body>
-        </html>
+    </html>
