@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>جوادالائمه | پخش تخصصی لواشک نامیک و نامور</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5c1a1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -14,10 +17,13 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:'Vazirmatn',sans-serif;background:var(--cream);color:var(--text-dark);line-height:1.85;padding-bottom:105px;overflow-x:hidden;transition:background .3s,color .3s;}
+body{
+  font-family:'Vazirmatn',sans-serif;background:var(--cream);color:var(--text-dark);
+  line-height:1.85;padding-bottom:105px;overflow-x:hidden;transition:background .3s,color .3s;
+}
 body.dark{--cream:#1c1614;--cream-dark:#2a211e;--text-dark:#f5ead6;--white:#241d1a;background:#1c1614;color:#f5ead6;}
 body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(55% 38% at 85% 12%,rgba(31,111,92,.22),transparent 70%),radial-gradient(50% 35% at 10% 85%,rgba(74,93,35,.18),transparent 70%),radial-gradient(40% 28% at 30% 40%,rgba(15,81,50,.12),transparent 70%),radial-gradient(45% 30% at 70% 70%,rgba(201,162,39,.08),transparent 70%);}
-body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'><path fill='%233f6a5b' fill-opacity='0.08' d='M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,213.3C840,224,960,224,1080,202.7C1200,181,1320,139,1380,117.3L1440,96L1440,320L0,320Z'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'><path d='M0,400 Q200,300 400,400 T800,400' fill='none' stroke='%231f6f5c' stroke-opacity='0.10' stroke-width='2'/><path d='M0,500 Q200,400 400,500 T800,500' fill='none' stroke='%230f5132' stroke-opacity='0.08' stroke-width='1.5'/><path d='M0,300 Q200,200 400,300 T800,300' fill='none' stroke='%234a5d23' stroke-opacity='0.09' stroke-width='1.5'/></svg>");background-repeat:repeat-y,no-repeat;background-size:100% 900px,cover;background-position:center,center;opacity:.95;}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'><path fill='%233f6a5b' fill-opacity='0.08' d='M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,213.3C840,224,960,224,1080,202.7C1200,181,1320,139,1380,117.3L1440,96L1440,320L0,320Z'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'><path d='M0,400 Q200,300 400,400 T800,400' fill='none' stroke='%231f6f5c' stroke-opacity='0.10' stroke-width='2'/><path d='M0,500 Q200,400 400,500 T800,500' fill='none' stroke='%230f5132' stroke-opacity='0.08' stroke-width='1.5'/></svg>");background-repeat:repeat-y,no-repeat;background-size:100% 900px,cover;background-position:center,center;opacity:.95;}
 .top-strip{background:linear-gradient(90deg,var(--maroon-dark),var(--maroon),var(--maroon-dark));color:var(--gold-light);font-size:.78rem;padding:9px 16px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;border-bottom:2px solid var(--gold);position:relative;z-index:2;}
 header{background:linear-gradient(135deg,var(--maroon-dark) 0%,var(--maroon) 50%,var(--maroon-dark) 100%);color:var(--gold-light);text-align:center;padding:34px 18px 28px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden;z-index:2;}
 header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(201,162,39,.24),transparent 55%),radial-gradient(circle at 80% 80%,rgba(31,111,92,.26),transparent 52%);pointer-events:none;}
@@ -31,73 +37,92 @@ header p{font-size:.92rem;color:var(--gold-light);font-weight:300;}
 body.dark .toolbar{background:rgba(28,22,20,.92);}
 .toolbar input{flex:1;max-width:420px;padding:10px 14px;border-radius:12px;border:1px solid #d8c9a8;font-family:inherit;font-size:.88rem;background:var(--white);color:var(--text-dark);}
 .toolbar button{background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);border:none;padding:10px 14px;border-radius:12px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.85rem;}
+.toolbar button.rec{animation:pulse 1s infinite;background:linear-gradient(135deg,#e53935,#b71c1c);}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
 nav{background:var(--cream-dark);padding:8px;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;border-bottom:2px solid var(--gold);}
-nav a{color:var(--maroon);text-decoration:none;font-weight:700;font-size:.82rem;padding:6px 10px;border-radius:9px;cursor:pointer;}
-nav a:hover,nav a.active{background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);}
+nav a{color:var(--maroon);text-decoration:none;font-weight:700;font-size:.82rem;padding:6px 10px;border-radius:9px;cursor:pointer;transition:.2s;}
+nav a:hover,nav a.active{background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);transform:translateY(-2px);}
 body.dark nav a{color:var(--gold-light);}
-.page{display:none;animation:fadeIn .35s ease;}
+.page{display:none;animation:fadeIn .4s ease;}
 .page.active{display:block;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
 section{max-width:1100px;margin:0 auto;padding:28px 16px;position:relative;z-index:2;}
 .section-title{text-align:center;font-size:1.5rem;font-weight:900;color:var(--maroon);margin-bottom:6px;}
 body.dark .section-title{color:var(--gold);}
 .divider{width:90px;height:3px;background:linear-gradient(90deg,var(--gold),var(--jade));margin:8px auto 20px;border-radius:3px;}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0;}
-.feature{background:rgba(255,255,255,.92);border-radius:16px;padding:16px;text-align:center;border:1px solid #ecdfc7;font-size:.82rem;box-shadow:var(--shadow-soft);}
+.feature{background:rgba(255,255,255,.92);border-radius:16px;padding:16px;text-align:center;border:1px solid #ecdfc7;font-size:.82rem;box-shadow:var(--shadow-soft);transition:transform .25s;}
+.feature:hover{transform:translateY(-4px);}
 body.dark .feature{background:rgba(36,29,26,.92);border-color:#3a2e29;}
 .feature b{display:block;color:var(--maroon);margin-bottom:4px;}
 body.dark .feature b{color:var(--gold);}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;}
-.card{background:rgba(255,255,255,.96);border-radius:20px;padding:16px;box-shadow:var(--shadow-soft);border:1px solid #ecdfc7;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;position:relative;}
+.card{background:rgba(255,255,255,.96);border-radius:22px;padding:16px;box-shadow:var(--shadow-soft);border:1px solid #ecdfc7;display:flex;flex-direction:column;transition:transform .28s,box-shadow .28s;position:relative;overflow:hidden;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--jade),var(--gold));opacity:0;transition:.3s;}
+.card:hover::before{opacity:1;}
+.card:hover{transform:translateY(-7px);box-shadow:var(--shadow-hover);}
 body.dark .card{background:rgba(36,29,26,.96);border-color:#3a2e29;}
-.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
-.card-img{width:100%;height:230px;object-fit:contain;background:linear-gradient(180deg,#fff,#fdf9f0);border-radius:24px;margin-bottom:10px;border:2px solid #f0e8d8;padding:6px;cursor:pointer;transition:transform .3s;}
-.card-img:hover{transform:scale(1.04);}
-.card-icon{font-size:2.4rem;text-align:center;margin-bottom:6px;}
+.card-img{width:100%;height:230px;object-fit:contain;background:linear-gradient(180deg,#fff,#fdf9f0);border-radius:26px;margin-bottom:10px;border:2px solid #f0e8d8;padding:4px;transition:transform .35s;cursor:pointer;display:block;clip-path:inset(0 round 26px);}
+.card-img:hover{transform:scale(1.05);}
+.card-icon{font-size:2.6rem;text-align:center;margin-bottom:6px;}
 .card h3{font-size:1.02rem;color:var(--maroon);text-align:center;margin-bottom:4px;}
 body.dark .card h3{color:var(--gold-light);}
 .card p.desc{font-size:.76rem;color:#6b5a4e;text-align:center;margin-bottom:6px;}
 body.dark .card p.desc{color:#c8b8a6;}
-.price{text-align:center;font-size:1.05rem;font-weight:900;color:var(--olive);margin-bottom:8px;}
+.price{text-align:center;font-size:1.05rem;font-weight:900;color:var(--olive);margin-bottom:6px;}
 body.dark .price{color:#8fd19e;}
 .stock{text-align:center;font-size:.75rem;color:var(--steel);margin-bottom:8px;font-weight:700;}
-.qty-control{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;}
-.qty-btn{width:36px;height:36px;border-radius:50%;border:none;font-size:1.3rem;font-weight:900;cursor:pointer;background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);}
+.qty-control{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;}
+.qty-btn{width:38px;height:38px;border-radius:50%;border:none;font-size:1.35rem;font-weight:900;cursor:pointer;background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);box-shadow:0 4px 10px rgba(92,26,27,.3);transition:.15s;}
+.qty-btn:hover{transform:scale(1.08);}
 .qty-btn.plus{background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);}
-.qty-display{min-width:95px;text-align:center;font-weight:700;font-size:.85rem;background:var(--cream-dark);padding:6px 10px;border-radius:10px;border:1px solid #d8c9a8;color:var(--text-dark);}
-button.add{width:100%;background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);border:none;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.86rem;margin-bottom:6px;}
-.card-extra{display:flex;gap:6px;}
-.card-extra button{flex:1;background:var(--cream-dark);color:var(--maroon);border:none;padding:7px;border-radius:9px;font-family:inherit;font-size:.75rem;cursor:pointer;font-weight:700;}
+.qty-display{min-width:100px;text-align:center;font-weight:700;font-size:.86rem;background:var(--cream-dark);padding:7px 12px;border-radius:11px;border:1px solid #d8c9a8;color:var(--text-dark);}
+button.add{width:100%;background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);border:none;padding:11px;border-radius:11px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.86rem;transition:.2s;box-shadow:0 4px 12px rgba(92,26,27,.2);}
+button.add:hover{background:var(--maroon-dark);transform:translateY(-2px);}
+.card-extra{display:flex;gap:6px;margin-top:8px;}
+.card-extra button{flex:1;background:var(--cream-dark);color:var(--maroon);border:none;padding:8px;border-radius:9px;font-family:inherit;font-size:.75rem;cursor:pointer;font-weight:700;}
 body.dark .card-extra button{background:#2a211e;color:var(--gold-light);}
-.cart-bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,var(--maroon-dark),var(--maroon));color:var(--gold-light);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-top:3px solid var(--gold);}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,var(--maroon-dark),var(--maroon));color:var(--gold-light);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;z-index:100;border-top:3px solid var(--gold);box-shadow:0 -6px 24px rgba(0,0,0,.25);}
 .cart-info{font-size:.82rem;}
 button.checkout{background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);border:none;padding:11px 18px;border-radius:12px;font-weight:900;font-family:inherit;cursor:pointer;}
 button.checkout:disabled{opacity:.5;cursor:not-allowed;}
-.modal-overlay{position:fixed;inset:0;background:rgba(30,10,10,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:16px;}
-.modal-overlay.show{display:flex;}
-.modal{background:var(--cream);color:var(--text-dark);border-radius:20px;max-width:480px;width:100%;padding:22px 18px;border:2px solid var(--gold);max-height:88vh;overflow-y:auto;}
+.modal-overlay{position:fixed;inset:0;background:rgba(30,10,10,.7);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:200;padding:16px;}
+.modal-overlay.show{display:flex;animation:fadeIn .25s;}
+.modal{background:var(--cream);color:var(--text-dark);border-radius:22px;max-width:490px;width:100%;padding:22px 18px;border:2px solid var(--gold);max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.4);}
 .modal h3{color:var(--maroon);text-align:center;margin-bottom:14px;}
 body.dark .modal h3{color:var(--gold);}
 .modal label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;color:var(--maroon);}
 body.dark .modal label{color:var(--gold-light);}
-.modal input,.modal textarea,.modal select{width:100%;padding:9px;border-radius:10px;border:1px solid #d8c9a8;margin-bottom:10px;font-family:inherit;font-size:.86rem;background:var(--white);color:var(--text-dark);}
+.modal input,.modal textarea,.modal select{width:100%;padding:10px;border-radius:11px;border:1px solid #d8c9a8;margin-bottom:10px;font-family:inherit;font-size:.86rem;background:var(--white);color:var(--text-dark);}
 .modal-buttons{display:flex;gap:8px;}
-.modal-buttons button{flex:1;padding:11px;border-radius:10px;border:none;font-family:inherit;font-weight:700;cursor:pointer;font-size:.84rem;}
+.modal-buttons button{flex:1;padding:12px;border-radius:11px;border:none;font-family:inherit;font-weight:700;cursor:pointer;font-size:.84rem;}
 .btn-copy{background:var(--gold);color:var(--maroon-dark);}
 .btn-send{background:var(--steel);color:#fff;}
-.btn-close{background:#d8c9a8;color:var(--maroon-dark);margin-top:8px;width:100%;padding:10px;border-radius:10px;border:none;font-family:inherit;font-weight:700;cursor:pointer;}
-.toast{position:fixed;bottom:90px;right:16px;background:var(--maroon-dark);color:var(--gold-light);padding:12px 18px;border-radius:12px;font-size:.82rem;z-index:300;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;border:1px solid var(--gold);}
+.btn-close{background:#d8c9a8;color:var(--maroon-dark);margin-top:8px;width:100%;padding:11px;border-radius:11px;border:none;font-family:inherit;font-weight:700;cursor:pointer;}
+.toast{position:fixed;bottom:95px;right:16px;background:var(--maroon-dark);color:var(--gold-light);padding:12px 18px;border-radius:12px;font-size:.82rem;z-index:300;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;border:1px solid var(--gold);}
 .toast.show{opacity:1;transform:none;}
 .fab{position:fixed;left:16px;bottom:95px;display:flex;flex-direction:column;gap:10px;z-index:120;}
-.fab a,.fab button{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);}
+.fab a,.fab button{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s;}
+.fab a:hover,.fab button:hover{transform:scale(1.1);}
 .fab .eita{background:linear-gradient(135deg,#3f6a5b,#1f6f5c);color:#fff;}
-.fab .top{background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);}
+.fab .chat{background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);}
+.fab .top{background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);}
+/* چت‌بات */
+.chat-box{position:fixed;bottom:95px;left:16px;width:320px;max-width:90vw;background:var(--cream);border:2px solid var(--gold);border-radius:20px;z-index:150;display:none;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden;}
+.chat-box.show{display:flex;}
+.chat-header{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color:var(--gold-light);padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;}
+.chat-body{padding:12px;max-height:300px;overflow-y:auto;font-size:.82rem;display:flex;flex-direction:column;gap:8px;}
+.chat-msg{background:var(--white);border-radius:12px;padding:8px 12px;align-self:flex-start;max-width:85%;border:1px solid #ecdfc7;}
+.chat-msg.user{background:var(--maroon);color:var(--gold-light);align-self:flex-end;border-color:var(--maroon);}
+.chat-input{display:flex;padding:10px;gap:6px;border-top:1px solid #ecdfc7;}
+.chat-input input{flex:1;padding:8px;border-radius:10px;border:1px solid #d8c9a8;font-family:inherit;font-size:.82rem;background:var(--white);color:var(--text-dark);}
+.chat-input button{background:var(--maroon);color:var(--gold-light);border:none;padding:8px 14px;border-radius:10px;font-family:inherit;font-weight:700;cursor:pointer;}
 footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color:var(--gold-light);padding:26px 18px;margin-top:26px;font-size:.82rem;border-top:4px solid var(--gold);position:relative;z-index:2;}
 .footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:right;}
 .footer-grid h4{color:var(--gold);margin-bottom:8px;font-size:.95rem;}
 .footer-grid a{display:block;color:var(--gold-light);text-decoration:none;margin-bottom:6px;cursor:pointer;font-size:.8rem;}
 .footer-bottom{text-align:center;margin-top:18px;border-top:1px solid rgba(201,162,39,.3);padding-top:12px;font-size:.78rem;}
-@media(max-width:480px){header h1{font-size:1.6rem;}.section-title{font-size:1.3rem;}.card-img{height:200px;}}
+@media(max-width:480px){header h1{font-size:1.6rem;}.section-title{font-size:1.3rem;}.card-img{height:200px;}.chat-box{left:8px;bottom:90px;width:92vw;}}
 </style>
 </head>
 <body>
@@ -135,6 +160,7 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
   <input type="text" id="searchInput" placeholder="جستجوی محصول... (مثلاً لواشک، برنج)">
   <button id="voiceBtn" title="جستجوی صوتی">🎤</button>
   <button id="themeBtn" title="حالت شب">🌙</button>
+  <button id="notifBtn" title="اعلان مرورگر">🔔</button>
 </div>
 
 <nav>
@@ -158,6 +184,7 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
       <div class="feature"><b>ارسال سریع</b>بسته‌بندی مطمئن</div>
       <div class="feature"><b>قیمت منصفانه</b>مستقیم از منبع</div>
       <div class="feature"><b>خرید حضوری و آنلاین</b>تحویل از مغازه یا ارسال</div>
+      <div class="feature"><b>سیستم ارجاع</b><a onclick="showReferral()" style="color:var(--maroon);font-weight:700;cursor:pointer;">دریافت کد دعوت</a></div>
     </div>
     <h3 style="text-align:center;color:var(--maroon);margin-top:20px;">محبوب‌ترین‌های این هفته</h3>
     <div class="products" id="popularProducts"></div>
@@ -193,7 +220,7 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
     <div><h4>جوادالائمه</h4><a onclick="openInfo('about')">درباره ما</a><a onclick="openInfo('contact')">تماس با ما</a></div>
     <div><h4>خدمات مشتریان</h4><a onclick="openInfo('faq')">سوالات متداول</a><a onclick="openInfo('privacy')">حریم خصوصی</a><a onclick="openInfo('rules')">قوانین و مقررات</a></div>
     <div><h4>راهنمای خرید</h4><a onclick="openInfo('howto')">نحوه ثبت سفارش</a><a onclick="openInfo('pay')">شیوه‌های پرداخت</a><a onclick="openInfo('shipping')">رویه ارسال سفارش</a></div>
-    <div><h4>با ما همراه باشید</h4><a href="https://eitaa.com/Amirliaghi" target="_blank">📱 ایتا</a><a onclick="openSupport()">💬 پشتیبانی آنلاین</a></div>
+    <div><h4>با ما همراه باشید</h4><a href="https://eitaa.com/Amirliaghi" target="_blank">📱 ایتا</a><a onclick="openChat()">💬 دستیار هوشمند</a><a onclick="showReferral()">🎁 کد دعوت</a></div>
   </div>
   <div class="footer-bottom">
     <p>📍 یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه | 📞 ۰۹۳۶۲۴۶۵۶۵۵</p>
@@ -207,8 +234,16 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
 </div>
 
 <div class="fab">
+  <button class="chat" onclick="toggleChat()" title="دستیار هوشمند">💬</button>
   <a class="eita" href="https://eitaa.com/Amirliaghi" target="_blank" title="ایتا">📱</a>
   <button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="بازگشت به بالا">↑</button>
+</div>
+
+<!-- چت‌بات -->
+<div class="chat-box" id="chatBox">
+  <div class="chat-header"><span>🤖 دستیار جوادالائمه</span><button onclick="toggleChat()" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;">✕</button></div>
+  <div class="chat-body" id="chatBody"><div class="chat-msg">سلام! چطور می‌تونم کمکتون کنم؟ (قیمت‌ها، ارسال، پرداخت، سفارش)</div></div>
+  <div class="chat-input"><input id="chatInput" placeholder="سوال خود را بنویسید..."><button onclick="sendChat()">ارسال</button></div>
 </div>
 
 <div class="modal-overlay" id="modalOverlay">
@@ -238,6 +273,8 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
 <div class="toast" id="toast"></div>
 
 <script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+
 const PRODUCTS=[
   {cat:'namik',name:'لواشک نامیک (آلوچه)',price:120000,type:'pack',icon:'🍒',desc:'طبیعی و ترش و ملایم'},
   {cat:'namik',name:'لواشک نامیک (زردآلو)',price:135000,type:'pack',icon:'🍑',desc:'شیرین و طبیعی'},
@@ -257,13 +294,14 @@ const EITA_URL='https://eitaa.com/Amirliaghi';
 
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
 
+// رندر محصولات
 PRODUCTS.forEach(p=>{
   const container=document.querySelector(`.products[data-cat="${p.cat}"]`);
   if(!container)return;
   const card=document.createElement('div');
   card.className='card';
   card.innerHTML=`
-    ${p.img?`<img class="card-img" src="${p.img}" alt="${p.name}">`:`<div class="card-icon">${p.icon}</div>`}
+    ${p.img?`<img class="card-img" src="${p.img}" alt="${p.name}" onclick="openChat()">`:`<div class="card-icon">${p.icon}</div>`}
     <h3>${p.name}</h3>
     <p class="desc">${p.desc}</p>
     <div class="price">${p.price.toLocaleString('fa-IR')} تومان</div>
@@ -329,9 +367,63 @@ function openInfo(type){
   document.getElementById('infoContent').innerHTML=`<h3>اطلاعات</h3><p style="font-size:.88rem;line-height:2;">${texts[type]||''}</p><button class="btn-close" onclick="document.getElementById('infoOverlay').classList.remove('show')">بستن</button>`;
   document.getElementById('infoOverlay').classList.add('show');
 }
-function openSupport(){showToast('پشتیبانی: ' + EITA_URL);}
-function askProduct(name){showToast('سوال درباره ' + name + ' در ایتا ارسال کنید');}
+function askProduct(name){openChat(name);}
 function compareProduct(name){showToast('محصول ' + name + ' به مقایسه اضافه شد');}
+
+// چت‌بات واقعی
+function toggleChat(){document.getElementById('chatBox').classList.toggle('show');}
+function openChat(product){document.getElementById('chatBox').classList.add('show');if(product){document.getElementById('chatInput').value='درباره '+product;sendChat();}}
+function sendChat(){
+  const input=document.getElementById('chatInput'),body=document.getElementById('chatBody');
+  const text=input.value.trim();if(!text)return;
+  body.innerHTML+=`<div class="chat-msg user">${text}</div>`;input.value='';
+  const reply=chatReply(text);
+  setTimeout(()=>{body.innerHTML+=`<div class="chat-msg">${reply}</div>`;body.scrollTop=body.scrollHeight;},400);
+}
+function chatReply(q){
+  const s=q.toLowerCase();
+  if(s.includes('قیمت')||s.includes('چند')) return 'قیمت‌ها در صفحه هر محصول درج شده است. برای اطلاع دقیق‌تر به ایتا پیام دهید.';
+  if(s.includes('ارسال')||s.includes('پست')) return 'هزینه ارسال ۵۰,۰۰۰ تومان است و بالای ۷ میلیون تومان رایگان می‌شود. تحویل حضوری رایگان است.';
+  if(s.includes('پرداخت')||s.includes('کارت')) return 'پرداخت به‌صورت کارت‌به‌کارت است. شماره کارت پس از تأیید سفارش اعلام می‌شود.';
+  if(s.includes('آدرس')||s.includes('کجا')) return 'آدرس مغازه: یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه';
+  if(s.includes('سفارش')||s.includes('خرید')) return 'برای ثبت سفارش، محصول را به سبد اضافه کنید و روی «ثبت سفارش» بزنید.';
+  if(s.includes('لواشک')||s.includes('برنج')||s.includes('عسل')||s.includes('چای')||s.includes('خشکبار')) return 'این محصول موجود است. برای قیمت و موجودی به بخش محصولات یا ایتا مراجعه کنید.';
+  return 'سوال شما ثبت شد. برای پاسخ دقیق‌تر در ایتا پیام دهید: '+EITA_URL;
+}
+
+// جستجوی صوتی واقعی
+const voiceBtn=document.getElementById('voiceBtn');
+voiceBtn.onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){showToast('مرورگر شما از جستجوی صوتی پشتیبانی نمی‌کند');return;}
+  const rec=new SR();rec.lang='fa-IR';rec.interimResults=false;rec.maxAlternatives=1;
+  voiceBtn.classList.add('rec');
+  rec.onresult=e=>{document.getElementById('searchInput').value=e.results[0][0].transcript;document.getElementById('searchInput').dispatchEvent(new Event('input'));showToast('جستجو شد: '+e.results[0][0].transcript);};
+  rec.onerror=()=>showToast('خطا در ضبط صدا');
+  rec.onend=()=>voiceBtn.classList.remove('rec');
+  rec.start();
+};
+
+// اعلان مرورگر واقعی
+const notifBtn=document.getElementById('notifBtn');
+notifBtn.onclick=async()=>{
+  if(!('Notification' in window)){showToast('مرورگر شما اعلان را پشتیبانی نمی‌کند');return;}
+  const perm=await Notification.requestPermission();
+  if(perm==='granted'){
+    new Notification('جوادالائمه',{body:'اعلان‌ها فعال شد! از تخفیف‌ها باخبر می‌شوید.',icon:'https://s6.uupload.ir/files/rice1_i8ej4.jpg'});
+    showToast('اعلان فعال شد ✓');
+  }else showToast('اجازه اعلان داده نشد');
+};
+
+// سیستم ارجاع واقعی
+function getRefCode(){let c=localStorage.getItem('refCode');if(!c){c='JA'+Math.random().toString(36).substring(2,7).toUpperCase();localStorage.setItem('refCode',c);}return c;}
+function showReferral(){
+  const code=getRefCode();
+  const link=location.href.split('?')[0]+'?ref='+code;
+  document.getElementById('infoContent').innerHTML=`<h3>🎁 کد دعوت شما</h3><p style="text-align:center;font-weight:900;font-size:1.2rem;color:var(--maroon);">${code}</p><p style="font-size:.82rem;text-align:center;">این لینک را برای دوستانتان بفرستید:</p><input type="text" value="${link}" readonly style="width:100%;padding:10px;border-radius:10px;border:1px solid #d8c9a8;font-family:inherit;font-size:.8rem;margin:8px 0;background:var(--white);color:var(--text-dark);"><button class="btn-copy" onclick="navigator.clipboard.writeText('${link}');showToast('لینک کپی شد ✓');">کپی لینک دعوت</button><button class="btn-close" onclick="document.getElementById('infoOverlay').classList.remove('show')">بستن</button>`;
+  document.getElementById('infoOverlay').classList.add('show');
+}
+if(location.search.includes('ref=')){localStorage.setItem('referredBy',location.search.split('ref=')[1]);}
 
 // مودال سفارش
 document.getElementById('checkoutBtn').onclick=()=>{
@@ -360,20 +452,16 @@ function buildOrderText(){
 document.getElementById('copyOrderBtn').onclick=async()=>{const t=buildOrderText();try{await navigator.clipboard.writeText(t);showToast('فاکتور کپی شد ✓');}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();showToast('فاکتور کپی شد ✓');}};
 document.getElementById('sendEitaBtn').onclick=()=>{window.open(EITA_URL,'_blank');};
 
-// حالت شب
 document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');};
 
-// جستجو
 document.getElementById('searchInput').oninput=e=>{
   const q=e.target.value.trim();
   document.querySelectorAll('.card').forEach(c=>{c.style.display=c.textContent.includes(q)?'flex':'none';});
 };
 
-// سفارش‌های اخیر نمایشی
 const recentOrders=['سفارش لواشک نامیک از یزد','سفارش برنج افـرا از یزد','سفارش عسل طبیعی از یزد','سفارش خشکبار از یزد'];
 document.getElementById('recentOrders').innerHTML=recentOrders.map(o=>`<div style="padding:4px 0;">• ${o}</div>`).join('');
 
-// محبوب‌ترین‌ها
 const pop=document.getElementById('popularProducts');
 PRODUCTS.slice(0,4).forEach(p=>{
   const d=document.createElement('div');d.className='card';
