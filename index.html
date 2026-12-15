@@ -17,10 +17,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{
-  font-family:'Vazirmatn',sans-serif;background:var(--cream);color:var(--text-dark);
-  line-height:1.85;padding-bottom:105px;overflow-x:hidden;transition:background .3s,color .3s;
-}
+body{font-family:'Vazirmatn',sans-serif;background:var(--cream);color:var(--text-dark);line-height:1.85;padding-bottom:110px;overflow-x:hidden;transition:background .3s,color .3s;}
 body.dark{--cream:#1c1614;--cream-dark:#2a211e;--text-dark:#f5ead6;--white:#241d1a;background:#1c1614;color:#f5ead6;}
 body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(55% 38% at 85% 12%,rgba(31,111,92,.22),transparent 70%),radial-gradient(50% 35% at 10% 85%,rgba(74,93,35,.18),transparent 70%),radial-gradient(40% 28% at 30% 40%,rgba(15,81,50,.12),transparent 70%),radial-gradient(45% 30% at 70% 70%,rgba(201,162,39,.08),transparent 70%);}
 body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'><path fill='%233f6a5b' fill-opacity='0.08' d='M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,213.3C840,224,960,224,1080,202.7C1200,181,1320,139,1380,117.3L1440,96L1440,320L0,320Z'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'><path d='M0,400 Q200,300 400,400 T800,400' fill='none' stroke='%231f6f5c' stroke-opacity='0.10' stroke-width='2'/><path d='M0,500 Q200,400 400,500 T800,500' fill='none' stroke='%230f5132' stroke-opacity='0.08' stroke-width='1.5'/></svg>");background-repeat:repeat-y,no-repeat;background-size:100% 900px,cover;background-position:center,center;opacity:.95;}
@@ -28,13 +25,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 header{background:linear-gradient(135deg,var(--maroon-dark) 0%,var(--maroon) 50%,var(--maroon-dark) 100%);color:var(--gold-light);text-align:center;padding:34px 18px 28px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden;z-index:2;}
 header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(201,162,39,.24),transparent 55%),radial-gradient(circle at 80% 80%,rgba(31,111,92,.26),transparent 52%);pointer-events:none;}
 .logo-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:8px;z-index:1;}
-.logo-svg{width:110px;height:110px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));animation:float 5s ease-in-out infinite;}
+.logo-svg{width:120px;height:120px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));animation:float 5s ease-in-out infinite;}
 @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
-header h1{font-size:2rem;font-weight:900;color:var(--gold);letter-spacing:4px;margin:0;text-shadow:0 2px 10px rgba(0,0,0,.3),0 0 18px rgba(201,162,39,.25);}
+header h1{font-size:2.1rem;font-weight:900;color:var(--gold);letter-spacing:4px;margin:0;text-shadow:0 2px 10px rgba(0,0,0,.35),0 0 22px rgba(201,162,39,.3);}
 header p{font-size:.92rem;color:var(--gold-light);font-weight:300;}
 .badge{display:inline-block;margin-top:12px;background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);padding:6px 18px;border-radius:30px;font-weight:700;font-size:.82rem;box-shadow:0 4px 12px rgba(201,162,39,.35);}
-.toolbar{display:flex;justify-content:center;gap:8px;padding:10px;flex-wrap:wrap;position:sticky;top:0;z-index:60;background:rgba(250,246,238,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--gold);}
-body.dark .toolbar{background:rgba(28,22,20,.92);}
+.welcome-bar{background:linear-gradient(90deg,var(--gold),#e8d9a0,var(--gold));color:var(--maroon-dark);text-align:center;padding:8px;font-weight:700;font-size:.85rem;animation:fadeIn .8s;}
+.toolbar{display:flex;justify-content:center;gap:8px;padding:10px;flex-wrap:wrap;position:sticky;top:0;z-index:60;background:rgba(250,246,238,.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--gold);}
+body.dark .toolbar{background:rgba(28,22,20,.95);}
 .toolbar input{flex:1;max-width:420px;padding:10px 14px;border-radius:12px;border:1px solid #d8c9a8;font-family:inherit;font-size:.88rem;background:var(--white);color:var(--text-dark);}
 .toolbar button{background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);border:none;padding:10px 14px;border-radius:12px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.85rem;}
 .toolbar button.rec{animation:pulse 1s infinite;background:linear-gradient(135deg,#e53935,#b71c1c);}
@@ -62,16 +60,20 @@ body.dark .feature b{color:var(--gold);}
 .card:hover::before{opacity:1;}
 .card:hover{transform:translateY(-7px);box-shadow:var(--shadow-hover);}
 body.dark .card{background:rgba(36,29,26,.96);border-color:#3a2e29;}
+.card-img-wrap{position:relative;}
 .card-img{width:100%;height:230px;object-fit:contain;background:linear-gradient(180deg,#fff,#fdf9f0);border-radius:26px;margin-bottom:10px;border:2px solid #f0e8d8;padding:4px;transition:transform .35s;cursor:pointer;display:block;clip-path:inset(0 round 26px);}
 .card-img:hover{transform:scale(1.05);}
+.seal{position:absolute;top:8px;right:8px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#c9a227,#8a6d14);color:#3e1011;display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:900;text-align:center;line-height:1.2;border:2px dashed #fff6d5;opacity:.92;pointer-events:none;box-shadow:0 3px 8px rgba(0,0,0,.25);}
+.editor-tag{position:absolute;top:8px;left:8px;background:linear-gradient(135deg,var(--jade),var(--emerald));color:#fff;font-size:.62rem;font-weight:700;padding:4px 9px;border-radius:20px;z-index:2;}
 .card-icon{font-size:2.6rem;text-align:center;margin-bottom:6px;}
 .card h3{font-size:1.02rem;color:var(--maroon);text-align:center;margin-bottom:4px;}
 body.dark .card h3{color:var(--gold-light);}
 .card p.desc{font-size:.76rem;color:#6b5a4e;text-align:center;margin-bottom:6px;}
 body.dark .card p.desc{color:#c8b8a6;}
-.price{text-align:center;font-size:1.05rem;font-weight:900;color:var(--olive);margin-bottom:6px;}
+.price{text-align:center;font-size:1.05rem;font-weight:900;color:var(--olive);margin-bottom:4px;}
 body.dark .price{color:#8fd19e;}
 .stock{text-align:center;font-size:.75rem;color:var(--steel);margin-bottom:8px;font-weight:700;}
+.live-stock{color:#b71c1c;}
 .qty-control{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;}
 .qty-btn{width:38px;height:38px;border-radius:50%;border:none;font-size:1.35rem;font-weight:900;cursor:pointer;background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);box-shadow:0 4px 10px rgba(92,26,27,.3);transition:.15s;}
 .qty-btn:hover{transform:scale(1.08);}
@@ -86,6 +88,12 @@ body.dark .card-extra button{background:#2a211e;color:var(--gold-light);}
 .cart-info{font-size:.82rem;}
 button.checkout{background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);border:none;padding:11px 18px;border-radius:12px;font-weight:900;font-family:inherit;cursor:pointer;}
 button.checkout:disabled{opacity:.5;cursor:not-allowed;}
+.progress-wrap{padding:6px 18px;background:var(--cream-dark);font-size:.75rem;color:var(--maroon);}
+.progress-bar{height:8px;background:#e0d5bd;border-radius:8px;overflow:hidden;margin-top:4px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--jade),var(--gold));width:0%;transition:width .4s;border-radius:8px;}
+.discount-ticker{background:linear-gradient(90deg,var(--maroon-dark),var(--gold),var(--maroon-dark));color:#fff;font-size:.76rem;padding:6px;overflow:hidden;white-space:nowrap;font-weight:700;position:relative;}
+.discount-ticker span{display:inline-block;padding-right:100%;animation:slide 14s linear infinite;}
+@keyframes slide{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
 .modal-overlay{position:fixed;inset:0;background:rgba(30,10,10,.7);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:200;padding:16px;}
 .modal-overlay.show{display:flex;animation:fadeIn .25s;}
 .modal{background:var(--cream);color:var(--text-dark);border-radius:22px;max-width:490px;width:100%;padding:22px 18px;border:2px solid var(--gold);max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.4);}
@@ -93,36 +101,62 @@ button.checkout:disabled{opacity:.5;cursor:not-allowed;}
 body.dark .modal h3{color:var(--gold);}
 .modal label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;color:var(--maroon);}
 body.dark .modal label{color:var(--gold-light);}
-.modal input,.modal textarea,.modal select{width:100%;padding:10px;border-radius:11px;border:1px solid #d8c9a8;margin-bottom:10px;font-family:inherit;font-size:.86rem;background:var(--white);color:var(--text-dark);}
+.modal input,.modal textarea{width:100%;padding:10px;border-radius:11px;border:1px solid #d8c9a8;margin-bottom:10px;font-family:inherit;font-size:.86rem;background:var(--white);color:var(--text-dark);}
+.delivery-cards{display:flex;gap:10px;margin-bottom:12px;}
+.delivery-card{flex:1;background:var(--white);border:2px solid #d8c9a8;border-radius:16px;padding:12px;cursor:pointer;text-align:center;transition:.25s;position:relative;}
+body.dark .delivery-card{background:#2a211e;border-color:#3a2e29;}
+.delivery-card.selected{border-color:var(--gold);background:#fffdf7;box-shadow:0 0 0 3px rgba(201,162,39,.18),0 6px 18px rgba(201,162,39,.25);transform:translateY(-2px);}
+.delivery-card .icon{font-size:1.6rem;display:block;margin-bottom:4px;}
+.delivery-card b{color:var(--maroon);font-size:.86rem;display:block;margin-bottom:3px;}
+body.dark .delivery-card b{color:var(--gold-light);}
+.delivery-card small{font-size:.7rem;color:#6b5a4e;}
+body.dark .delivery-card small{color:#c8b8a6;}
 .modal-buttons{display:flex;gap:8px;}
 .modal-buttons button{flex:1;padding:12px;border-radius:11px;border:none;font-family:inherit;font-weight:700;cursor:pointer;font-size:.84rem;}
 .btn-copy{background:var(--gold);color:var(--maroon-dark);}
 .btn-send{background:var(--steel);color:#fff;}
 .btn-close{background:#d8c9a8;color:var(--maroon-dark);margin-top:8px;width:100%;padding:11px;border-radius:11px;border:none;font-family:inherit;font-weight:700;cursor:pointer;}
-.toast{position:fixed;bottom:95px;right:16px;background:var(--maroon-dark);color:var(--gold-light);padding:12px 18px;border-radius:12px;font-size:.82rem;z-index:300;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;border:1px solid var(--gold);}
+.toast{position:fixed;bottom:95px;right:16px;background:var(--maroon-dark);color:var(--gold-light);padding:12px 18px;border-radius:12px;font-size:.82rem;z-index:300;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;border:1px solid var(--gold);max-width:80vw;}
 .toast.show{opacity:1;transform:none;}
 .fab{position:fixed;left:16px;bottom:95px;display:flex;flex-direction:column;gap:10px;z-index:120;}
 .fab a,.fab button{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s;}
 .fab a:hover,.fab button:hover{transform:scale(1.1);}
-.fab .eita{background:linear-gradient(135deg,#3f6a5b,#1f6f5c);color:#fff;}
+.fab .eita{background:linear-gradient(135deg,#3f6a5b,#1f6f5c);}
 .fab .chat{background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);}
 .fab .top{background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);}
+
 /* چت‌بات */
-.chat-box{position:fixed;bottom:95px;left:16px;width:320px;max-width:90vw;background:var(--cream);border:2px solid var(--gold);border-radius:20px;z-index:150;display:none;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden;}
+.chat-box{position:fixed;bottom:95px;left:16px;width:350px;max-width:92vw;height:480px;max-height:75vh;background:linear-gradient(180deg,#fffdf7,#f7f0e2);border:2px solid var(--gold);border-radius:24px;z-index:150;display:none;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:hidden;}
+body.dark .chat-box{background:linear-gradient(180deg,#241d1a,#1c1614);}
 .chat-box.show{display:flex;}
-.chat-header{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color:var(--gold-light);padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;}
-.chat-body{padding:12px;max-height:300px;overflow-y:auto;font-size:.82rem;display:flex;flex-direction:column;gap:8px;}
-.chat-msg{background:var(--white);border-radius:12px;padding:8px 12px;align-self:flex-start;max-width:85%;border:1px solid #ecdfc7;}
-.chat-msg.user{background:var(--maroon);color:var(--gold-light);align-self:flex-end;border-color:var(--maroon);}
-.chat-input{display:flex;padding:10px;gap:6px;border-top:1px solid #ecdfc7;}
-.chat-input input{flex:1;padding:8px;border-radius:10px;border:1px solid #d8c9a8;font-family:inherit;font-size:.82rem;background:var(--white);color:var(--text-dark);}
-.chat-input button{background:var(--maroon);color:var(--gold-light);border:none;padding:8px 14px;border-radius:10px;font-family:inherit;font-weight:700;cursor:pointer;}
+.chat-header{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color:var(--gold-light);padding:14px 16px;display:flex;align-items:center;gap:10px;}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#b8901f);display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 0 0 3px rgba(201,162,39,.3);}
+.chat-title{flex:1;font-weight:900;font-size:.95rem;}
+.chat-title small{display:block;font-size:.68rem;font-weight:400;opacity:.85;}
+.chat-close{background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;}
+.chat-body{padding:14px;flex:1;overflow-y:auto;font-size:.84rem;display:flex;flex-direction:column;gap:10px;}
+.chat-msg{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;align-self:flex-start;max-width:88%;border:1px solid #ecdfc7;box-shadow:0 3px 8px rgba(0,0,0,.05);line-height:1.8;}
+body.dark .chat-msg{background:#2a211e;border-color:#3a2e29;}
+.chat-msg.user{background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:var(--gold-light);align-self:flex-end;border-radius:16px 16px 4px 16px;}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid #ecdfc7;background:rgba(255,255,255,.5);}
+body.dark .chat-suggestions{background:rgba(36,29,26,.5);border-color:#3a2e29;}
+.chat-suggestions button{background:var(--cream-dark);color:var(--maroon);border:1px solid #d8c9a8;padding:6px 10px;border-radius:20px;font-family:inherit;font-size:.72rem;cursor:pointer;font-weight:700;}
+body.dark .chat-suggestions button{background:#2a211e;color:var(--gold-light);border-color:#3a2e29;}
+.chat-input{display:flex;padding:10px;gap:6px;border-top:1px solid #ecdfc7;background:rgba(255,255,255,.7);}
+body.dark .chat-input{background:rgba(36,29,26,.7);border-color:#3a2e29;}
+.chat-input input{flex:1;padding:10px 14px;border-radius:22px;border:1px solid #d8c9a8;font-family:inherit;font-size:.84rem;background:#fff;color:var(--text-dark);}
+body.dark .chat-input input{background:#2a211e;}
+.chat-input button{background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);border:none;width:42px;height:42px;border-radius:50%;font-size:1rem;cursor:pointer;font-weight:900;}
 footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color:var(--gold-light);padding:26px 18px;margin-top:26px;font-size:.82rem;border-top:4px solid var(--gold);position:relative;z-index:2;}
 .footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:right;}
 .footer-grid h4{color:var(--gold);margin-bottom:8px;font-size:.95rem;}
 .footer-grid a{display:block;color:var(--gold-light);text-decoration:none;margin-bottom:6px;cursor:pointer;font-size:.8rem;}
 .footer-bottom{text-align:center;margin-top:18px;border-top:1px solid rgba(201,162,39,.3);padding-top:12px;font-size:.78rem;}
-@media(max-width:480px){header h1{font-size:1.6rem;}.section-title{font-size:1.3rem;}.card-img{height:200px;}.chat-box{left:8px;bottom:90px;width:92vw;}}
+.brand-sign{text-align:center;font-size:.78rem;color:var(--maroon);font-weight:700;margin-top:18px;padding:8px;border-top:1px dashed #d8c9a8;}
+body.dark .brand-sign{color:var(--gold-light);}
+.search-results{max-width:1100px;margin:0 auto;padding:0 16px;}
+.views-counter{text-align:center;font-size:.78rem;color:var(--steel);margin-top:8px;font-weight:700;}
+@media(max-width:480px){header h1{font-size:1.6rem;}.section-title{font-size:1.3rem;}.card-img{height:200px;}.chat-box{left:8px;bottom:90px;width:94vw;}.delivery-cards{flex-direction:column;}}
 </style>
 </head>
 <body>
@@ -135,26 +169,33 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
 
 <header>
   <div class="logo-wrap">
-    <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <svg class="logo-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="g1" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#f3e7b8"/><stop offset="60%" stop-color="#d4af37"/><stop offset="100%" stop-color="#9c7c1e"/></radialGradient>
+        <radialGradient id="g1" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#f7ecc0"/><stop offset="55%" stop-color="#d4af37"/><stop offset="100%" stop-color="#8c6d14"/></radialGradient>
         <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7a2a2b"/><stop offset="50%" stop-color="#5c1a1b"/><stop offset="100%" stop-color="#3e1011"/></linearGradient>
         <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2fa58a"/><stop offset="100%" stop-color="#0f5132"/></linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <circle cx="60" cy="60" r="56" fill="#3e1011" stroke="url(#g1)" stroke-width="3"/>
-      <circle cx="60" cy="60" r="49" fill="none" stroke="#c9a227" stroke-width="1.2" stroke-dasharray="6 3"/>
-      <circle cx="60" cy="60" r="42" fill="url(#g2)" stroke="#e8d9a0" stroke-width="1.2"/>
-      <path d="M60 22 C38 34,34 52,42 68 C47 78,56 82,60 92 C64 82,73 78,78 68 C86 52,82 34,60 22 Z" fill="none" stroke="url(#g1)" stroke-width="1.6"/>
-      <path d="M60 30 C49 38,46 50,50 60 C54 68,58 72,60 80 C62 72,66 68,70 60 C74 50,71 38,60 30 Z" fill="url(#g1)"/>
-      <path d="M60 37 C54 43,52 51,55 58 C57 63,59 66,60 72 C61 66,63 63,65 58 C68 51,66 43,60 37 Z" fill="#5c1a1b"/>
-      <path d="M36 70 Q60 82 84 70" fill="none" stroke="url(#jade)" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="60" cy="46" r="3.2" fill="#fff6d5"/>
+      <circle cx="70" cy="70" r="66" fill="#3e1011" stroke="url(#g1)" stroke-width="3"/>
+      <circle cx="70" cy="70" r="58" fill="none" stroke="#c9a227" stroke-width="1.2" stroke-dasharray="7 3"/>
+      <circle cx="70" cy="70" r="50" fill="url(#g2)" stroke="#e8d9a0" stroke-width="1.4"/>
+      <path d="M70 24 C44 38,39 60,49 80 C55 92,66 97,70 108 C74 97,85 92,91 80 C101 60,96 38,70 24 Z" fill="none" stroke="url(#g1)" stroke-width="1.8" filter="url(#glow)"/>
+      <path d="M70 34 C57 43,54 58,58 70 C62 80,67 84,70 94 C73 84,78 80,82 70 C86 58,83 43,70 34 Z" fill="url(#g1)"/>
+      <path d="M70 42 C63 49,61 58,64 66 C66 72,69 75,70 82 C71 75,74 72,76 66 C79 58,77 49,70 42 Z" fill="#5c1a1b"/>
+      <path d="M42 82 Q70 96 98 82" fill="none" stroke="url(#jade)" stroke-width="2.6" stroke-linecap="round" opacity=".95"/>
+      <path d="M50 89 Q70 98 90 89" fill="none" stroke="#2fa58a" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+      <circle cx="70" cy="52" r="3.6" fill="#fff6d5"/>
+      <circle cx="70" cy="52" r="1.6" fill="#c9a227"/>
     </svg>
     <h1>جوادالائمه</h1>
     <p>پخش تخصصی لواشک نامیک و نامور | خشکبار، برنج، چای و عسل</p>
     <div class="badge">کیفیت ممتاز • ارسال سریع</div>
   </div>
 </header>
+
+<div class="welcome-bar">سلام 👋 خوش آمدید</div>
+
+<div class="discount-ticker"><span>🎁 تخفیف پلکانی: خرید بالای ۲ میلیون تومان ۵٪ تخفیف • خرید بالای ۳ میلیون تومان ۷٪ تخفیف • ارسال رایگان بالای ۴ میلیون تومان</span></div>
 
 <div class="toolbar">
   <input type="text" id="searchInput" placeholder="جستجوی محصول... (مثلاً لواشک، برنج)">
@@ -174,31 +215,36 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
   <a data-page="contact">تماس</a>
 </nav>
 
+<div class="search-results" id="searchResults"></div>
+
 <div class="page active" id="page-home">
   <section>
     <h2 class="section-title">به جوادالائمه خوش آمدید</h2>
     <div class="divider"></div>
     <p style="text-align:center;color:#6b5a4e;margin-bottom:16px;">عرضه‌کننده لواشک‌های اصیل و طبیعی «نامیک» و «نامور» با بهترین کیفیت، همراه با خشکبار، برنج، چای و عسل خالص.</p>
+    <div class="views-counter" id="viewsCounter">👁 امروز ۱۲۰ نفر از جوادالائمه دیدن کردند</div>
     <div class="features">
       <div class="feature"><b>کیفیت تضمینی</b>محصولات درجه یک</div>
       <div class="feature"><b>ارسال سریع</b>بسته‌بندی مطمئن</div>
       <div class="feature"><b>قیمت منصفانه</b>مستقیم از منبع</div>
       <div class="feature"><b>خرید حضوری و آنلاین</b>تحویل از مغازه یا ارسال</div>
       <div class="feature"><b>سیستم ارجاع</b><a onclick="showReferral()" style="color:var(--maroon);font-weight:700;cursor:pointer;">دریافت کد دعوت</a></div>
+      <div class="feature"><b>کارت وفاداری</b><a onclick="showLoyalty()" style="color:var(--maroon);font-weight:700;cursor:pointer;">مشاهده کارت من</a></div>
     </div>
     <h3 style="text-align:center;color:var(--maroon);margin-top:20px;">محبوب‌ترین‌های این هفته</h3>
     <div class="products" id="popularProducts"></div>
     <h3 style="text-align:center;color:var(--maroon);margin-top:20px;">آخرین سفارش‌ها</h3>
     <div id="recentOrders" style="text-align:center;font-size:.82rem;color:#6b5a4e;background:rgba(255,255,255,.7);padding:12px;border-radius:12px;"></div>
+    <div class="brand-sign">جوادالائمه ترکیبی از اصالت و کیفیت</div>
   </section>
 </div>
 
-<div class="page" id="page-namik"><section><h2 class="section-title">لواشک نامیک</h2><div class="divider"></div><div class="products" data-cat="namik"></div></section></div>
-<div class="page" id="page-namvar"><section><h2 class="section-title">لواشک نامور</h2><div class="divider"></div><div class="products" data-cat="namvar"></div></section></div>
-<div class="page" id="page-rice"><section><h2 class="section-title">برنج</h2><div class="divider"></div><div class="products" data-cat="rice"></div></section></div>
-<div class="page" id="page-tea"><section><h2 class="section-title">چای</h2><div class="divider"></div><div class="products" data-cat="tea"></div></section></div>
-<div class="page" id="page-honey"><section><h2 class="section-title">عسل</h2><div class="divider"></div><div class="products" data-cat="honey"></div></section></div>
-<div class="page" id="page-nuts"><section><h2 class="section-title">خشکبار</h2><div class="divider"></div><div class="products" data-cat="nuts"></div></section></div>
+<div class="page" id="page-namik"><section><h2 class="section-title">لواشک نامیک</h2><div class="divider"></div><div class="products" data-cat="namik"></div><div class="brand-sign">جوادالائمه ترکیبی از اصالت و کیفیت</div></section></div>
+<div class="page" id="page-namvar"><section><h2 class="section-title">لواشک نامور</h2><div class="divider"></div><div class="products" data-cat="namvar"></div><div class="brand-sign">جوادالائمه ترکیبی از اصالت و کیفیت</div></section></div>
+<div class="page" id="page-rice"><section><h2 class="section-title">برنج</h2><div class="divider"></div><div class="products" data-cat="rice"></div><div class="brand-sign">جوادالائمه ترکیبی از اصالت و کیفیت</div></section></div>
+<div class="page" id="page-tea"><section><h2 class="section-title">چای</h2><div class="divider"></div><div class="products" data-cat="tea"></div><div class="brand-sign">جوادالائمه ترکیبی از اصالت و کیفیت</div></section></div>
+<div class="page" id="page-honey"><section><h2 class="section-title">عسل</h2><div class="divider"></div><div class="products" data-cat="honey"></div><div class="brand-sign">جوادالائمه ترکیبی از اصالت و کیفیت</div></section></div>
+<div class="page" id="page-nuts"><section><h2 class="section-title">خشکبار</h2><div class="divider"></div><div class="products" data-cat="nuts"></div><div class="brand-sign">جوادالائمه ترکیبی از اصالت و کیفیت</div></section></div>
 
 <div class="page" id="page-contact">
   <section>
@@ -210,8 +256,9 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
       <div class="feature"><b>ایتا</b><a href="https://eitaa.com/Amirliaghi" target="_blank" style="color:var(--maroon);font-weight:700;">eitaa.com/Amirliaghi</a></div>
     </div>
     <div style="text-align:center;margin-top:16px;">
-      <a href="https://neshan.org/maps?q=یزد+بلوار+۱۷+شهریور+کوچه+جوادالائمه" target="_blank" style="background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:700;font-size:.85rem;">📍 مسیریابی روی نقشه</a>
+      <a href="https://balad.ir/location?latitude=31.898005&longitude=54.337495&zoom=16.500000" target="_blank" style="background:linear-gradient(135deg,var(--gold),#b8901f);color:var(--maroon-dark);padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:700;font-size:.85rem;">📍 مسیریابی روی نقشه</a>
     </div>
+    <div class="brand-sign">جوادالائمه ترکیبی از اصالت و کیفیت</div>
   </section>
 </div>
 
@@ -220,13 +267,18 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
     <div><h4>جوادالائمه</h4><a onclick="openInfo('about')">درباره ما</a><a onclick="openInfo('contact')">تماس با ما</a></div>
     <div><h4>خدمات مشتریان</h4><a onclick="openInfo('faq')">سوالات متداول</a><a onclick="openInfo('privacy')">حریم خصوصی</a><a onclick="openInfo('rules')">قوانین و مقررات</a></div>
     <div><h4>راهنمای خرید</h4><a onclick="openInfo('howto')">نحوه ثبت سفارش</a><a onclick="openInfo('pay')">شیوه‌های پرداخت</a><a onclick="openInfo('shipping')">رویه ارسال سفارش</a></div>
-    <div><h4>با ما همراه باشید</h4><a href="https://eitaa.com/Amirliaghi" target="_blank">📱 ایتا</a><a onclick="openChat()">💬 دستیار هوشمند</a><a onclick="showReferral()">🎁 کد دعوت</a></div>
+    <div><h4>با ما همراه باشید</h4><a href="https://eitaa.com/Amirliaghi" target="_blank">📱 ایتا</a><a onclick="toggleChat()">💬 دستیار هوشمند</a><a onclick="showReferral()">🎁 کد دعوت</a><a onclick="showLoyalty()">💳 کارت وفاداری</a></div>
   </div>
   <div class="footer-bottom">
     <p>📍 یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه | 📞 ۰۹۳۶۲۴۶۵۶۵۵</p>
     <p style="margin-top:6px;">تمامی حقوق محفوظ است © جوادالائمه</p>
   </div>
 </footer>
+
+<div class="progress-wrap" id="progressWrap" style="display:none;">
+  <span id="progressText"></span>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
 
 <div class="cart-bar">
   <div class="cart-info" id="cartInfo">سبد سفارش خالی است</div>
@@ -235,15 +287,33 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
 
 <div class="fab">
   <button class="chat" onclick="toggleChat()" title="دستیار هوشمند">💬</button>
-  <a class="eita" href="https://eitaa.com/Amirliaghi" target="_blank" title="ایتا">📱</a>
+  <a class="eita" href="https://eitaa.com/Amirliaghi" target="_blank" title="ایتا">
+    <svg width="26" height="26" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M13 25c0-6 5-11 12-11s11 5 11 10-4 9-10 9c-2 0-3-1-3-1l-5 2 1-4c-2-2-6-3-6-5z" fill="#2fa58a"/><circle cx="20" cy="24" r="1.6" fill="#fff"/><circle cx="26" cy="24" r="1.6" fill="#fff"/><circle cx="32" cy="24" r="1.6" fill="#fff"/></svg>
+  </a>
   <button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="بازگشت به بالا">↑</button>
 </div>
 
-<!-- چت‌بات -->
 <div class="chat-box" id="chatBox">
-  <div class="chat-header"><span>🤖 دستیار جوادالائمه</span><button onclick="toggleChat()" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;">✕</button></div>
-  <div class="chat-body" id="chatBody"><div class="chat-msg">سلام! چطور می‌تونم کمکتون کنم؟ (قیمت‌ها، ارسال، پرداخت، سفارش)</div></div>
-  <div class="chat-input"><input id="chatInput" placeholder="سوال خود را بنویسید..."><button onclick="sendChat()">ارسال</button></div>
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-title">دستیار هوشمند جوادالائمه<small>آماده پاسخگویی ۲۴ ساعته</small></div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg">سلام 👋 خوش آمدید! من دستیار هوشمند جوادالائمه هستم. درباره قیمت‌ها، هزینه ارسال، شیوه پرداخت، آدرس یا محصولات بپرسید.</div>
+  </div>
+  <div class="chat-suggestions">
+    <button onclick="quickAsk('قیمت برنج چنده؟')">قیمت برنج</button>
+    <button onclick="quickAsk('هزینه ارسال چقدره؟')">هزینه ارسال</button>
+    <button onclick="quickAsk('چطور پرداخت کنم؟')">پرداخت</button>
+    <button onclick="quickAsk('آدرس مغازه کجاست؟')">آدرس</button>
+    <button onclick="quickAsk('چه محصولاتی دارید؟')">محصولات</button>
+    <button onclick="quickAsk('چطور سفارش ثبت کنم؟')">ثبت سفارش</button>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="سوال خود را بنویسید...">
+    <button onclick="sendChat()">➤</button>
+  </div>
 </div>
 
 <div class="modal-overlay" id="modalOverlay">
@@ -253,13 +323,12 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
     <label>نام و نام خانوادگی *</label><input type="text" id="customerName" required>
     <label>شماره تماس *</label><input type="tel" id="customerPhone" required>
     <label>نوع تحویل *</label>
-    <select id="deliveryType">
-      <option value="pickup">تحویل حضوری از مغازه (رایگان)</option>
-      <option value="send">ارسال به آدرس (۵۰,۰۰۰ تومان - بالای ۷ میلیون رایگان)</option>
-    </select>
+    <div class="delivery-cards">
+      <div class="delivery-card selected" data-delivery="pickup"><span class="icon">🏠</span><b>تحویل حضوری</b><small>رایگان از مغازه</small></div>
+      <div class="delivery-card" data-delivery="send"><span class="icon">🚚</span><b>ارسال به آدرس</b><small>۵۰,۰۰۰ تومان (بالای ۴ میلیون رایگان)</small></div>
+    </div>
     <div id="addressField" style="display:none;"><label>آدرس کامل *</label><textarea id="customerAddress" rows="2"></textarea></div>
     <label>توضیحات سفارش (اختیاری)</label><textarea id="orderNote" rows="2"></textarea>
-    <label>کد تخفیف (اختیاری)</label><input type="text" id="discountCode">
     <label>زمان تحویل (اختیاری)</label><input type="text" id="deliveryTime" placeholder="مثلاً فردا عصر">
     <div class="modal-buttons">
       <button class="btn-copy" id="copyOrderBtn">کپی فاکتور</button>
@@ -276,32 +345,36 @@ footer{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
 const PRODUCTS=[
-  {cat:'namik',name:'لواشک نامیک (آلوچه)',price:120000,type:'pack',icon:'🍒',desc:'طبیعی و ترش و ملایم'},
+  {cat:'namik',name:'لواشک نامیک (آلوچه)',price:120000,type:'pack',icon:'🍒',desc:'طبیعی و ترش و ملایم',editor:true,seal:true},
   {cat:'namik',name:'لواشک نامیک (زردآلو)',price:135000,type:'pack',icon:'🍑',desc:'شیرین و طبیعی'},
-  {cat:'namvar',name:'لواشک نامور (آلبالو)',price:140000,type:'pack',icon:'🍓',desc:'ملس و خوش‌طعم'},
+  {cat:'namvar',name:'لواشک نامور (آلبالو)',price:140000,type:'pack',icon:'🍓',desc:'ملس و خوش‌طعم',editor:true},
   {cat:'namvar',name:'لواشک نامور (مخلوط)',price:150000,type:'pack',icon:'🍬',desc:'ترکیبی از طعم‌ها'},
-  {cat:'rice',name:'برنج افـرا ۱۰ کیلویی',price:180000,type:'kg30',icon:'🍚',img:'https://s6.uupload.ir/files/rice1_i8ej4.jpg',desc:'برنج محلی ممتاز خوزستان'},
+  {cat:'rice',name:'برنج افـرا ۱۰ کیلویی',price:180000,type:'kg30',icon:'🍚',img:'https://s6.uupload.ir/files/rice1_i8ej4.jpg',desc:'برنج محلی ممتاز خوزستان',editor:true,seal:true},
   {cat:'rice',name:'برنج طارم دمسیاه (خاتم)',price:220000,type:'kg30',icon:'🍚',img:'https://s6.uupload.ir/files/rice2_b1o8b.jpg',desc:'طارم دمسیاه سفید ایرانی'},
   {cat:'tea',name:'چای سیاه اصل',price:220000,type:'kgHalf',icon:'🍵',desc:'خوش‌رنگ و معطر'},
-  {cat:'honey',name:'عسل طبیعی کوهی',price:350000,type:'kgHalf',icon:'🍯',desc:'خالص و بدون افزودنی'},
+  {cat:'honey',name:'عسل طبیعی کوهی',price:350000,type:'kgHalf',icon:'🍯',desc:'خالص و بدون افزودنی',seal:true},
   {cat:'nuts',name:'لوبیا قرمز درجه یک',price:180000,type:'kgHalf',icon:'🫘',img:'https://s6.uupload.ir/files/lobya_i834h.jpg',desc:'لوبیا قرمز تازه'},
   {cat:'nuts',name:'عدس ریز درجه یک',price:160000,type:'kgHalf',icon:'🌰',img:'https://s6.uupload.ir/files/adas_q8y5o.jpg',desc:'عدس ریز و مرغوب'}
 ];
 
 const cart=JSON.parse(localStorage.getItem('cart')||'[]');
 const DELIVERY_FEE=50000;
+const FREE_SHIP=4000000;
 const EITA_URL='https://eitaa.com/Amirliaghi';
 
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
 
-// رندر محصولات
 PRODUCTS.forEach(p=>{
   const container=document.querySelector(`.products[data-cat="${p.cat}"]`);
   if(!container)return;
   const card=document.createElement('div');
   card.className='card';
   card.innerHTML=`
-    ${p.img?`<img class="card-img" src="${p.img}" alt="${p.name}" onclick="openChat()">`:`<div class="card-icon">${p.icon}</div>`}
+    <div class="card-img-wrap">
+      ${p.img?`<img class="card-img" src="${p.img}" alt="${p.name}" onclick="openChat('${p.name}')">`:`<div class="card-icon">${p.icon}</div>`}
+      ${p.editor?'<span class="editor-tag">انتخاب سردبیر</span>':''}
+      ${p.seal?'<div class="seal">تضمین اصالت</div>':''}
+    </div>
     <h3>${p.name}</h3>
     <p class="desc">${p.desc}</p>
     <div class="price">${p.price.toLocaleString('fa-IR')} تومان</div>
@@ -315,6 +388,7 @@ PRODUCTS.forEach(p=>{
     <div class="card-extra">
       <button onclick="askProduct('${p.name}')">سوال</button>
       <button onclick="compareProduct('${p.name}')">مقایسه</button>
+      <button onclick="askEita('${p.name}')">ایتا</button>
     </div>
   `;
   let qty=1;
@@ -322,24 +396,46 @@ PRODUCTS.forEach(p=>{
   function label(q){return p.type==='pack'?`${q.toLocaleString('fa-IR')} بسته`:`${q.toLocaleString('fa-IR')} کیلوگرم`;}
   card.querySelector('.plus').onclick=()=>{qty=Math.min(p.type==='kg30'?30:5,qty+(p.type==='pack'?1:0.5));disp.textContent=label(qty);};
   card.querySelector('.minus').onclick=()=>{qty=Math.max(1,qty-(p.type==='pack'?1:0.5));disp.textContent=label(qty);};
-  card.querySelector('.add').onclick=()=>{
+  card.querySelector('.add').onclick=(e)=>{
     const ex=cart.find(i=>i.name===p.name);
     if(ex)ex.qty+=qty;else cart.push({name:p.name,price:p.price,qty,type:p.type});
     localStorage.setItem('cart',JSON.stringify(cart));
     updateCartUI();showToast('به سبد اضافه شد ✓');
+    goldParticles(e.target);
   };
   container.appendChild(card);
 });
 
+function goldParticles(el){
+  const rect=el.getBoundingClientRect();
+  for(let i=0;i<8;i++){
+    const dot=document.createElement('span');
+    dot.style.cssText=`position:fixed;left:${rect.left+rect.width/2}px;top:${rect.top}px;width:6px;height:6px;border-radius:50%;background:#c9a227;pointer-events:none;z-index:999;transition:all .8s ease-out;`;
+    document.body.appendChild(dot);
+    requestAnimationFrame(()=>{dot.style.transform=`translate(${Math.random()*120-60}px,${80+Math.random()*60}px) scale(0)`;dot.style.opacity='0';});
+    setTimeout(()=>dot.remove(),900);
+  }
+}
+
 function labelUnit(type,qty){return type==='pack'?`${qty.toLocaleString('fa-IR')} بسته`:`${qty.toLocaleString('fa-IR')} کیلوگرم`;}
 function fmt(n){return n.toLocaleString('fa-IR')+' تومان';}
 
+function discountRate(total){
+  if(total>=3000000) return 0.07;
+  if(total>=2000000) return 0.05;
+  return 0;
+}
+
 function updateCartUI(){
   const info=document.getElementById('cartInfo'),btn=document.getElementById('checkoutBtn');
-  if(!cart.length){info.textContent='سبد سفارش خالی است';btn.disabled=true;return;}
+  const pw=document.getElementById('progressWrap'),pf=document.getElementById('progressFill'),pt=document.getElementById('progressText');
+  if(!cart.length){info.textContent='سبد سفارش خالی است';btn.disabled=true;pw.style.display='none';return;}
   const tq=cart.reduce((s,i)=>s+i.qty,0),tp=cart.reduce((s,i)=>s+i.qty*i.price,0);
   info.innerHTML=`<strong>${tq.toLocaleString('fa-IR')} قلم</strong> | جمع: <strong>${fmt(tp)}</strong>`;
   btn.disabled=false;
+  pw.style.display='block';
+  if(tp>=FREE_SHIP){pt.textContent='🎉 ارسال رایگان فعال شد!';pf.style.width='100%';}
+  else{const rem=FREE_SHIP-tp;pt.textContent=`تا ارسال رایگان ${fmt(rem)} مانده`;pf.style.width=Math.min(100,(tp/FREE_SHIP)*100)+'%';}
 }
 updateCartUI();
 
@@ -357,65 +453,99 @@ function openInfo(type){
   const texts={
     about:'فروشگاه جوادالائمه عرضه‌کننده لواشک‌های اصیل نامیک و نامور، خشکبار، برنج، چای و عسل خالص است. آدرس: یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه | تماس: ۰۹۳۶۲۴۶۵۶۵۵',
     contact:'آدرس: یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه | تماس: ۰۹۳۶۲۴۶۵۶۵۵ | ایتا: eitaa.com/Amirliaghi',
-    faq:'هزینه ارسال ۵۰,۰۰۰ تومان است و بالای ۷ میلیون تومان در حالت ارسال رایگان می‌شود. تحویل حضوری رایگان است. پرداخت به‌صورت کارت‌به‌کارت انجام می‌شود.',
+    faq:'هزینه ارسال ۵۰,۰۰۰ تومان است و بالای ۴ میلیون تومان رایگان می‌شود. تحویل حضوری رایگان است. پرداخت کارت‌به‌کارت است. تخفیف پلکانی: بالای ۲ میلیون ۵٪ و بالای ۳ میلیون ۷٪.',
     privacy:'اطلاعات شما (نام، شماره تماس، آدرس) فقط برای ارسال سفارش استفاده می‌شود و در اختیار کسی قرار نمی‌گیرد.',
     rules:'سفارش پس از تأیید پرداخت آماده می‌شود. مسئولیت بسته‌بندی با فروشگاه است.',
     howto:'۱. محصول را انتخاب و به سبد اضافه کنید. ۲. روی ثبت سفارش بزنید. ۳. نام و شماره تماس را وارد کنید. ۴. نوع تحویل را انتخاب کنید. ۵. فاکتور را کپی یا در ایتا ارسال کنید.',
     pay:'پرداخت به‌صورت کارت‌به‌کارت است. شماره کارت پس از تأیید سفارش اعلام می‌شود.',
-    shipping:'تحویل حضوری رایگان است. ارسال به آدرس ۵۰,۰۰۰ تومان و بالای ۷ میلیون تومان رایگان است.'
+    shipping:'تحویل حضوری رایگان است. ارسال به آدرس ۵۰,۰۰۰ تومان و بالای ۴ میلیون تومان رایگان است.'
   };
   document.getElementById('infoContent').innerHTML=`<h3>اطلاعات</h3><p style="font-size:.88rem;line-height:2;">${texts[type]||''}</p><button class="btn-close" onclick="document.getElementById('infoOverlay').classList.remove('show')">بستن</button>`;
   document.getElementById('infoOverlay').classList.add('show');
 }
 function askProduct(name){openChat(name);}
+function askEita(name){window.open(EITA_URL+'?text='+encodeURIComponent('سلام، درباره '+name+' سوال داشتم'),'_blank');}
 function compareProduct(name){showToast('محصول ' + name + ' به مقایسه اضافه شد');}
 
-// چت‌بات واقعی
+/* چت‌بات */
 function toggleChat(){document.getElementById('chatBox').classList.toggle('show');}
-function openChat(product){document.getElementById('chatBox').classList.add('show');if(product){document.getElementById('chatInput').value='درباره '+product;sendChat();}}
+function openChat(product){document.getElementById('chatBox').classList.add('show');if(product){document.getElementById('chatInput').value='درباره '+product+' توضیح بده';sendChat();}}
+function quickAsk(q){document.getElementById('chatInput').value=q;sendChat();}
 function sendChat(){
   const input=document.getElementById('chatInput'),body=document.getElementById('chatBody');
   const text=input.value.trim();if(!text)return;
   body.innerHTML+=`<div class="chat-msg user">${text}</div>`;input.value='';
-  const reply=chatReply(text);
-  setTimeout(()=>{body.innerHTML+=`<div class="chat-msg">${reply}</div>`;body.scrollTop=body.scrollHeight;},400);
+  body.innerHTML+=`<div class="chat-msg typing">در حال تایپ...</div>`;
+  body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{
+    const typ=body.querySelector('.typing');if(typ)typ.remove();
+    const reply=chatReply(text);
+    body.innerHTML+=`<div class="chat-msg">${reply}</div>`;
+    body.scrollTop=body.scrollHeight;
+  },600);
 }
 function chatReply(q){
   const s=q.toLowerCase();
-  if(s.includes('قیمت')||s.includes('چند')) return 'قیمت‌ها در صفحه هر محصول درج شده است. برای اطلاع دقیق‌تر به ایتا پیام دهید.';
-  if(s.includes('ارسال')||s.includes('پست')) return 'هزینه ارسال ۵۰,۰۰۰ تومان است و بالای ۷ میلیون تومان رایگان می‌شود. تحویل حضوری رایگان است.';
-  if(s.includes('پرداخت')||s.includes('کارت')) return 'پرداخت به‌صورت کارت‌به‌کارت است. شماره کارت پس از تأیید سفارش اعلام می‌شود.';
-  if(s.includes('آدرس')||s.includes('کجا')) return 'آدرس مغازه: یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه';
-  if(s.includes('سفارش')||s.includes('خرید')) return 'برای ثبت سفارش، محصول را به سبد اضافه کنید و روی «ثبت سفارش» بزنید.';
-  if(s.includes('لواشک')||s.includes('برنج')||s.includes('عسل')||s.includes('چای')||s.includes('خشکبار')) return 'این محصول موجود است. برای قیمت و موجودی به بخش محصولات یا ایتا مراجعه کنید.';
-  return 'سوال شما ثبت شد. برای پاسخ دقیق‌تر در ایتا پیام دهید: '+EITA_URL;
+  let reply='';
+  if(s.includes('قیمت')||s.includes('چند')){
+    let list=PRODUCTS.map(p=>`${p.name}: ${p.price.toLocaleString('fa-IR')} تومان`).join('<br>');
+    reply='قیمت‌های فعلی:<br>'+list;
+  } else if(s.includes('ارسال')||s.includes('پست')||s.includes('هزینه')) reply='🚚 هزینه ارسال ۵۰,۰۰۰ تومان است و بالای ۴ میلیون تومان رایگان می‌شود. تحویل حضوری رایگان است.';
+  else if(s.includes('پرداخت')||s.includes('کارت')) reply='💳 پرداخت به‌صورت کارت‌به‌کارت است. شماره کارت پس از تأیید سفارش اعلام می‌شود.';
+  else if(s.includes('آدرس')||s.includes('کجا')) reply='📍 آدرس مغازه: یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه';
+  else if(s.includes('سفارش')||s.includes('خرید')) reply='🛒 برای ثبت سفارش، محصول را به سبد اضافه کنید، روی «ثبت سفارش» بزنید و نام و شماره تماس را وارد کنید.';
+  else if(s.includes('محصول')||s.includes('چی دارید')) reply='🍒 ما لواشک نامیک (آلوچه، زردآلو)، لواشک نامور (آلبالو، مخلوط)، برنج افـرا و طارم، چای، عسل، لوبیا قرمز و عدس ریز داریم.';
+  else if(s.includes('لواشک')) reply='🍒 لواشک‌های نامیک و نامور با کیفیت عالی موجود است. برای دیدن طعم‌ها به صفحه «لواشک نامیک» یا «لواشک نامور» بروید.';
+  else if(s.includes('برنج')) reply='🍚 برنج افـرا و طارم دمسیاه موجود است.';
+  else if(s.includes('عسل')) reply='🍯 عسل طبیعی کوهی خالص و بدون افزودنی موجود است.';
+  else if(s.includes('چای')) reply='🍵 چای سیاه اصل خوش‌رنگ و معطر موجود است.';
+  else if(s.includes('خشکبار')||s.includes('لوبیا')||s.includes('عدس')) reply='🥜 لوبیا قرمز و عدس ریز درجه یک موجود است.';
+  else if(s.includes('تماس')||s.includes('شماره')) reply='📞 شماره تماس: ۰۹۳۶۲۴۶۵۶۵۵';
+  else if(s.includes('ایتا')) reply='📱 ایتا: '+EITA_URL;
+  else reply='سوال شما ثبت شد. برای پاسخ دقیق‌تر لطفاً با ایتا در ارتباط باشید: '+EITA_URL;
+  return reply+'<br><br>سوالی بود در خدمتم 🌹';
 }
 
-// جستجوی صوتی واقعی
+/* جستجو */
+const searchInput=document.getElementById('searchInput');
+const searchResults=document.getElementById('searchResults');
+let searchTimer;
+searchInput.oninput=()=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{
+    const q=searchInput.value.trim();
+    if(!q){searchResults.innerHTML='';document.querySelectorAll('.page').forEach(p=>p.style.display='');return;}
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    const found=PRODUCTS.filter(p=>p.name.includes(q)||p.desc.includes(q));
+    if(!found.length){searchResults.innerHTML=`<section><p style="text-align:center;color:#6b5a4e;">محصولی با «${q}» پیدا نشد.</p></section>`;return;}
+    searchResults.innerHTML=`<section><h3 style="text-align:center;color:var(--maroon);">نتایج جستجو برای «${q}»</h3><div class="products">${found.map(p=>`<div class="card"><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="price">${fmt(p.price)}</div><div class="stock">موجود است</div></div>`).join('')}</div></section>`;
+  },200);
+};
+
+/* جستجوی صوتی */
 const voiceBtn=document.getElementById('voiceBtn');
 voiceBtn.onclick=()=>{
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){showToast('مرورگر شما از جستجوی صوتی پشتیبانی نمی‌کند');return;}
   const rec=new SR();rec.lang='fa-IR';rec.interimResults=false;rec.maxAlternatives=1;
   voiceBtn.classList.add('rec');
-  rec.onresult=e=>{document.getElementById('searchInput').value=e.results[0][0].transcript;document.getElementById('searchInput').dispatchEvent(new Event('input'));showToast('جستجو شد: '+e.results[0][0].transcript);};
+  rec.onresult=e=>{searchInput.value=e.results[0][0].transcript;searchInput.dispatchEvent(new Event('input'));showToast('جستجو شد: '+e.results[0][0].transcript);};
   rec.onerror=()=>showToast('خطا در ضبط صدا');
   rec.onend=()=>voiceBtn.classList.remove('rec');
   rec.start();
 };
 
-// اعلان مرورگر واقعی
+/* اعلان */
 const notifBtn=document.getElementById('notifBtn');
 notifBtn.onclick=async()=>{
   if(!('Notification' in window)){showToast('مرورگر شما اعلان را پشتیبانی نمی‌کند');return;}
+  if(!window.isSecureContext){showToast('اعلان فقط روی HTTPS کار می‌کند');return;}
   const perm=await Notification.requestPermission();
-  if(perm==='granted'){
-    new Notification('جوادالائمه',{body:'اعلان‌ها فعال شد! از تخفیف‌ها باخبر می‌شوید.',icon:'https://s6.uupload.ir/files/rice1_i8ej4.jpg'});
-    showToast('اعلان فعال شد ✓');
-  }else showToast('اجازه اعلان داده نشد');
+  if(perm==='granted'){new Notification('جوادالائمه',{body:'اعلان‌ها فعال شد! از تخفیف‌ها باخبر می‌شوید.',icon:'https://s6.uupload.ir/files/rice1_i8ej4.jpg'});showToast('اعلان فعال شد ✓');}
+  else showToast('اجازه اعلان داده نشد');
 };
 
-// سیستم ارجاع واقعی
+/* سیستم ارجاع */
 function getRefCode(){let c=localStorage.getItem('refCode');if(!c){c='JA'+Math.random().toString(36).substring(2,7).toUpperCase();localStorage.setItem('refCode',c);}return c;}
 function showReferral(){
   const code=getRefCode();
@@ -425,27 +555,48 @@ function showReferral(){
 }
 if(location.search.includes('ref=')){localStorage.setItem('referredBy',location.search.split('ref=')[1]);}
 
-// مودال سفارش
+/* کارت وفاداری */
+function showLoyalty(){
+  const name=localStorage.getItem('loyaltyName')||'مشتری گرامی';
+  const code=getRefCode().replace('JA','L-');
+  document.getElementById('infoContent').innerHTML=`<h3>💳 کارت وفاداری دیجیتال</h3><div style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color:var(--gold-light);padding:18px;border-radius:16px;text-align:center;border:2px solid var(--gold);"><div style="font-weight:900;font-size:1.1rem;color:var(--gold);">جوادالائمه</div><div style="font-size:.9rem;margin:8px 0;">${name}</div><div style="letter-spacing:2px;font-size:.8rem;">${code}</div><div style="font-size:.7rem;opacity:.8;margin-top:6px;">مشتری طلایی با خرید بالای ۴ میلیون تومان</div></div><button class="btn-close" onclick="document.getElementById('infoOverlay').classList.remove('show')">بستن</button>`;
+  document.getElementById('infoOverlay').classList.add('show');
+}
+
+/* انتخاب نوع تحویل (کارت‌های شیک) */
+let selectedDelivery='pickup';
+document.querySelectorAll('.delivery-card').forEach(card=>{
+  card.onclick=()=>{
+    document.querySelectorAll('.delivery-card').forEach(c=>c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedDelivery=card.dataset.delivery;
+    document.getElementById('addressField').style.display=selectedDelivery==='send'?'block':'none';
+    document.getElementById('checkoutBtn').click();
+  };
+});
+
+/* مودال سفارش */
 document.getElementById('checkoutBtn').onclick=()=>{
-  const delivery=document.getElementById('deliveryType').value;
   let html='',total=0;
   cart.forEach(i=>{const sub=i.qty*i.price;total+=sub;html+=`<div style="display:flex;justify-content:space-between;padding:4px 0;"><span>${i.name} × ${labelUnit(i.type,i.qty)}</span><span>${fmt(sub)}</span></div>`;});
-  if(delivery==='send'){const fee=total>=7000000?0:DELIVERY_FEE;total+=fee;html+=`<div style="display:flex;justify-content:space-between;padding:4px 0;"><span>هزینه ارسال</span><span>${fee?fmt(fee):'رایگان'}</span></div>`;}
+  const dr=discountRate(total);
+  if(dr){const d=total*dr;html+=`<div style="display:flex;justify-content:space-between;padding:4px 0;color:var(--jade);"><span>تخفیف ${dr*100}٪</span><span>-${fmt(d)}</span></div>`;total-=d;}
+  if(selectedDelivery==='send'){const fee=total>=FREE_SHIP?0:DELIVERY_FEE;total+=fee;html+=`<div style="display:flex;justify-content:space-between;padding:4px 0;"><span>هزینه ارسال</span><span>${fee?fmt(fee):'رایگان'}</span></div>`;}
   html+=`<div style="display:flex;justify-content:space-between;padding:4px 0;font-weight:900;color:var(--olive);"><span>جمع کل</span><span>${fmt(total)}</span></div>`;
   document.getElementById('orderSummary').innerHTML=html;
   document.getElementById('modalOverlay').classList.add('show');
 };
 document.getElementById('closeModalBtn').onclick=()=>document.getElementById('modalOverlay').classList.remove('show');
-document.getElementById('deliveryType').onchange=e=>{document.getElementById('addressField').style.display=e.target.value==='send'?'block':'none';};
 
 function buildOrderText(){
-  const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim(),address=document.getElementById('customerAddress').value.trim(),delivery=document.getElementById('deliveryType').value,note=document.getElementById('orderNote').value.trim();
+  const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim(),address=document.getElementById('customerAddress').value.trim(),note=document.getElementById('orderNote').value.trim();
   const now=new Date();
-  let text=`🧾 فاکتور فروشگاه جوادالائمه\n📅 ${now.toLocaleDateString('fa-IR')} | ⏰ ${now.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}\n👤 نام: ${name||'---'}\n📞 تماس: ${phone||'---'}\n🚚 تحویل: ${delivery==='pickup'?'حضوری':'ارسال به آدرس'}\n`;
-  if(delivery==='send'&&address)text+=`📍 آدرس: ${address}\n`;
+  let text=`🧾 فاکتور فروشگاه جوادالائمه\n📅 ${now.toLocaleDateString('fa-IR')} | ⏰ ${now.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}\n👤 نام: ${name||'---'}\n📞 تماس: ${phone||'---'}\n🚚 تحویل: ${selectedDelivery==='pickup'?'حضوری':'ارسال به آدرس'}\n`;
+  if(selectedDelivery==='send'&&address)text+=`📍 آدرس: ${address}\n`;
   if(note)text+=`📝 توضیحات: ${note}\n`;
   let total=0;cart.forEach(i=>{const s=i.qty*i.price;total+=s;text+=`• ${i.name} × ${labelUnit(i.type,i.qty)} = ${fmt(s)}\n`;});
-  if(delivery==='send'){const fee=total>=7000000?0:DELIVERY_FEE;total+=fee;text+=`• هزینه ارسال = ${fee?fmt(fee):'رایگان'}\n`;}
+  const dr=discountRate(total);if(dr){const d=total*dr;text+=`• تخفیف ${dr*100}٪ = -${fmt(d)}\n`;total-=d;}
+  if(selectedDelivery==='send'){const fee=total>=FREE_SHIP?0:DELIVERY_FEE;total+=fee;text+=`• هزینه ارسال = ${fee?fmt(fee):'رایگان'}\n`;}
   text+=`\n💰 جمع کل: ${fmt(total)}\n💳 پرداخت: کارت‌به‌کارت\n📌 آدرس مغازه: یزد، بلوار ۱۷ شهریور، کوچه جوادالائمه\n📞 ۰۹۳۶۲۴۶۵۶۵۵`;
   return text;
 }
@@ -453,11 +604,6 @@ document.getElementById('copyOrderBtn').onclick=async()=>{const t=buildOrderText
 document.getElementById('sendEitaBtn').onclick=()=>{window.open(EITA_URL,'_blank');};
 
 document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');};
-
-document.getElementById('searchInput').oninput=e=>{
-  const q=e.target.value.trim();
-  document.querySelectorAll('.card').forEach(c=>{c.style.display=c.textContent.includes(q)?'flex':'none';});
-};
 
 const recentOrders=['سفارش لواشک نامیک از یزد','سفارش برنج افـرا از یزد','سفارش عسل طبیعی از یزد','سفارش خشکبار از یزد'];
 document.getElementById('recentOrders').innerHTML=recentOrders.map(o=>`<div style="padding:4px 0;">• ${o}</div>`).join('');
@@ -468,6 +614,11 @@ PRODUCTS.slice(0,4).forEach(p=>{
   d.innerHTML=`${p.img?`<img class="card-img" src="${p.img}">`:`<div class="card-icon">${p.icon}</div>`}<h3>${p.name}</h3><div class="price">${fmt(p.price)}</div>`;
   pop.appendChild(d);
 });
+
+/* شمارنده زنده بازدید (شبیه‌سازی ۵۰ تا ۳۰۰) */
+let views=Math.floor(50+Math.random()*100);
+const viewsEl=document.getElementById('viewsCounter');
+setInterval(()=>{views=Math.floor(50+Math.random()*250);viewsEl.textContent=`👁 امروز ${views.toLocaleString('fa-IR')} نفر از جوادالائمه دیدن کردند`;},4000);
 </script>
 </body>
   </html>
