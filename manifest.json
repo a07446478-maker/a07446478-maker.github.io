@@ -1,0 +1,14 @@
+{
+  "name": "جوادالائمه | فروشگاه لواشک و محصولات ویژه",
+  "short_name": "جوادالائمه",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#5c1a1b",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    { "src": "https://s6.uupload.ir/files/rice1_i8ej4.jpg", "sizes": "192x192", "type": "image/jpeg" },
+    { "src": "https://s6.uupload.ir/files/rice1_i8ej4.jpg", "sizes": "512x512", "type": "image/jpeg" }
+  ]
+}
